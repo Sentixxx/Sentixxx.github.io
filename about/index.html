@@ -16,15 +16,16 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/title-sc-eab168830a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/title-sc-3c6a769663.woff2" as="font" type="font/woff2" crossorigin>
 <!-- 西文字体配合 preload 用 optional：赶不上首次绘制就这一页用系统字体，不在读到一半时换字跳行。 -->
-<style>@font-face{font-family:"Geist";src:url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Geist Mono";src:url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF}@font-face{font-family:"Newsreader";src:url("/assets/fonts/newsreader-latin-500.woff2") format("woff2");font-weight:400 700;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Title SC";src:url("/assets/fonts/title-sc-eab168830a.woff2") format("woff2");font-weight:400 700;font-display:swap}</style>
-<link rel="stylesheet" href="/assets/site.css?v=4752501d77">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/img/favicon.ico" sizes="32x32">
+<style>@font-face{font-family:"Geist";src:url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Geist Mono";src:url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF}@font-face{font-family:"Newsreader";src:url("/assets/fonts/newsreader-latin-500.woff2") format("woff2");font-weight:400 700;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Title SC";src:url("/assets/fonts/title-sc-3c6a769663.woff2") format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="/assets/site.css?v=712dd113d4">
+<link rel="icon" href="/img/favicon.ico?v=b19f248531" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/img/favicon.svg?v=10e93a483a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2e6d86f577">
 <link rel="alternate" type="application/rss+xml" title="林隙" href="/rss.xml">
 <link rel="alternate" type="application/atom+xml" title="林隙" href="/atom.xml">
-<script src="/assets/app/about-BLFCWLIK.js" type="module"></script>
+<script src="/assets/app/about-3YL3J522.js" type="module"></script>
 </head>
 <body class="cabin" data-theme="day" data-updated="2026-06-20">
 <!-- 第一笔就画对明暗，夜里打开不闪白。规则和 src/client/sky-model.js 一致：6 点到 19 点是白天。 -->
@@ -54,12 +55,11 @@
 <div class="scene">
   <div class="poster" aria-hidden="true" style="--day:url(/assets/scene/poster-window-day-bf4a6f55fc.webp);--night:url(/assets/scene/poster-window-night-16129c5188.webp)"></div>
   <canvas id="stage" aria-hidden="true"></canvas><canvas id="room" aria-hidden="true"></canvas>
-  <nav class="things" aria-label="屋里的东西"><button type="button" class="thing t-note" data-o="note" data-name="笔记本" data-act="看看简介与近况" data-sx="84%" data-sy="26%" style="--n:0" aria-label="书桌上的笔记本：看看简介与近况"><i></i></button><button type="button" class="thing t-frame" data-o="frame" data-name="墙上木框" data-act="看看在写什么" data-sx="91%" data-sy="8%" style="--n:1" aria-label="墙上的木框：看看在写什么"><i></i></button><button type="button" class="thing t-mail" data-o="mail" data-name="桌面信封" data-act="点击复制邮箱" data-sx="50%" data-sy="57%" style="--n:2" data-mail="senticx@foxmail.com" aria-label="桌上的信封：点击复制邮箱"><i></i></button><a class="thing t-plates" data-o="plates" data-i="0" data-name="墙上木牌" data-act="去 GitHub 看看" data-sx="93%" data-sy="26%" style="--n:3" href="https://github.com/Sentixxx" rel="me noopener" aria-label="墙上的木牌：GitHub"><i></i></a><a class="thing t-plates" data-o="plates" data-i="1" data-name="墙上木牌" data-act="去 bilibili 看看" data-sx="93%" data-sy="26%" style="--n:3" href="https://space.bilibili.com/12992364" rel="me noopener" aria-label="墙上的木牌：bilibili"><i></i></a><a class="thing t-plates" data-o="plates" data-i="2" data-name="墙上木牌" data-act="去 知乎 看看" data-sx="93%" data-sy="26%" style="--n:3" href="https://www.zhihu.com/people/sentix" rel="me noopener" aria-label="墙上的木牌：知乎"><i></i></a><a class="thing t-plates" data-o="plates" data-i="3" data-name="墙上木牌" data-act="订阅 RSS" data-sx="93%" data-sy="26%" style="--n:3" href="/rss.xml" rel="me noopener" aria-label="墙上的木牌：RSS"><i></i></a></nav>
+  <nav class="things" aria-label="屋里的东西"><button type="button" class="thing t-note" data-o="note" data-open="note" data-name="笔记本" data-act="关于 Sentixxx" data-sx="84%" data-sy="26%" style="--n:0" aria-haspopup="dialog" aria-label="书桌上的笔记本：关于 Sentixxx"><i></i></button><button type="button" class="thing t-frame" data-o="frame" data-open="frame" data-name="木框" data-act="在写什么" data-sx="91%" data-sy="8%" style="--n:1" aria-haspopup="dialog" aria-label="墙上的木框：在写什么"><i></i></button><button type="button" class="thing t-mail" data-o="mail" data-open="mail" data-name="信封" data-act="联系我" data-sx="50%" data-sy="57%" style="--n:2" aria-haspopup="dialog" aria-label="桌上的信封：联系我"><i></i></button><button type="button" class="thing t-plates" data-o="plates" data-open="plates" data-name="木牌" data-act="各平台" data-sx="50%" data-sy="50%" style="--n:3" aria-haspopup="dialog" aria-label="墙上的木牌：各平台"><i></i></button><a class="thing t-plates plank" data-o="plates" data-i="0" data-name="GitHub" data-act="打开主页" data-sx="93%" data-sy="26%" style="--n:3" href="https://github.com/Sentixxx" rel="me noopener" aria-label="墙上的木牌：GitHub"><i></i></a><a class="thing t-plates plank" data-o="plates" data-i="1" data-name="bilibili" data-act="打开主页" data-sx="93%" data-sy="26%" style="--n:3" href="https://space.bilibili.com/12992364" rel="me noopener" aria-label="墙上的木牌：bilibili"><i></i></a><a class="thing t-plates plank" data-o="plates" data-i="2" data-name="知乎" data-act="打开主页" data-sx="93%" data-sy="26%" style="--n:3" href="https://www.zhihu.com/people/sentix" rel="me noopener" aria-label="墙上的木牌：知乎"><i></i></a><a class="thing t-plates plank" data-o="plates" data-i="3" data-name="RSS" data-act="订阅" data-sx="93%" data-sy="26%" style="--n:3" href="/rss.xml" rel="me noopener" aria-label="墙上的木牌：RSS"><i></i></a></nav>
   <p id="tip" class="tag in" aria-hidden="true"></p>
-  <p id="hint">亮着微光的都能点：笔记本、木框、信封和木牌</p>
 </div>
 <header class="top">
-  <a class="brand back" href="/" data-leave aria-label="返回林隙首页"><svg aria-hidden="true"><use href="#i-back"/></svg><b>林隙</b><small>推门回到林间</small></a>
+  <a class="brand back" href="/" data-leave aria-label="返回林隙首页"><svg aria-hidden="true"><use href="#i-back"/></svg><b>林隙</b><small>返回首页</small></a>
   <nav aria-label="主导航"><a href="/">文章</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/" aria-current="page">关于</a></nav>
   <div class="tools">
     <button class="find" type="button" data-search aria-label="搜索文章"><svg aria-hidden="true"><use href="#i-search"/></svg><span>搜索文章</span><kbd>⌘K</kbd></button>
@@ -75,23 +75,29 @@
   </div>
   
 </header>
-<main id="main" class="card">
-  <div class="who"><svg class="seal" viewBox="0 0 60 60" role="img" aria-label="Sentixxx 的印记：叶隙里的一点光"><circle cx="30" cy="30" r="30" fill="#3f6b43"/><circle cx="30" cy="30" r="25.500" fill="none" stroke="#dfe8c8" stroke-opacity=".5"/><g fill="#a9c98a"><path d="M29 47C15 45 10 35 13 21c13 2 18 11 16 26z"/><path d="M32 47c13-3 18-13 14-26-12 3-17 12-14 26z" fill="#cfe0ac"/></g><path d="M29 46C26 36 21 28 15.500 23.500M32 46c2-10 6-17 12-21.500M30.500 52v-7" fill="none" stroke="#2f5535" stroke-width="1.300" stroke-linecap="round"/><circle cx="30.500" cy="17" r="4.600" fill="#ffe2a6"/></svg><div><h1>Sentixxx</h1><p>把弄明白的事，好好写下来。</p></div></div>
-  <section data-o="note" aria-labelledby="h-note"><h2><span id="h-note">简介</span><button type="button" data-see="note" aria-label="在画面里看笔记本">桌上的笔记本</button></h2>
-    <div class="intro"><p>我是 Sentixxx，这里是我的个人博客，记录点点滴滴。</p><p>想多了解一点我这个人，可以读<a href="/posts/tfmxb7/">小小回顾一下过去的大学四年</a>。</p></div>
-    <h3>最近在折腾</h3><ul class="now"><li><a href="/posts/tgqosx/"><span>WOB rainy75键盘踩坑</span><time datetime="2026-06-16">2026.06</time></a></li><li><a href="/posts/tgqkz7/"><span>AI 时代，什么样的软件还能留下用户？</span><time datetime="2026-06-16">2026.06</time></a></li><li><a href="/posts/tggeip/"><span>从一个状态栏到一套框架：AI 如何改变了软件的写法</span><time datetime="2026-06-11">2026.06</time></a></li></ul></section>
-  <section data-o="frame" aria-labelledby="h-frame"><h2><span id="h-frame">在写什么</span><button type="button" data-see="frame" aria-label="在画面里看木框">墙上的木框</button></h2>
-    <ul class="kinds"><li><a href="/tags/排障/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18.500V3" stroke="#5f6b38" stroke-width="1.100" stroke-linecap="round"/><path d="M10 15.500 4.500 13M10 15.500l5.500-2.500M10 12.300 4 9.800M10 12.300l6-2.500M10 9 5.200 6.800M10 9l4.800-2.200M10 6 7 4.500M10 6l3-1.500" stroke="#7f9150" stroke-width="1.700" stroke-linecap="round"/></svg><b>排障</b><span>排查问题的过程</span></a></li><li><a href="/categories/学习笔记/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18.500V6" stroke="#6c6a36" stroke-width="1.100" stroke-linecap="round"/><path d="M10 15c-3.800.4-5.800-1.200-6.300-4 3.600-.4 5.800 1 6.300 4zm0-1.500c3.800.2 5.800-1.500 6.300-4.200-3.600-.4-5.800 1.200-6.300 4.200zM10 9C7.800 7 7.800 4.400 10 1.800 12.200 4.400 12.200 7 10 9z" fill="#a09c50"/></svg><b>笔记</b><span>读论文和源码的笔记</span></a></li><li><a href="/tags/Agent/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18.500V4M10 15l-4-1.700M10 12l4-1.700M10 9 6 7.300" stroke="#8a672f" stroke-width="1.100" stroke-linecap="round" fill="none"/><g fill="#c0924a"><circle cx="5" cy="13" r="2.700"/><circle cx="15" cy="10" r="2.700"/><circle cx="5.400" cy="6.800" r="2.500"/><circle cx="11" cy="3.600" r="2.500"/></g></svg><b>Agent</b><span>和 Agent 一起写代码的方法与教训</span></a></li></ul><div class="facts"><p>写得最多的是三类东西：排查问题的过程，读论文和源码的笔记，以及和 Agent 一起写代码的方法与教训。偶尔也有随记。</p><p>28 篇文章，6 个分类，从 2023 年写起。</p></div></section>
-  <section data-o="mail" aria-labelledby="h-mail"><h2><span id="h-mail">联系我</span><button type="button" data-see="mail" aria-label="在画面里看信封">桌上的信封</button></h2>
-    <div class="plates"><button type="button" class="mail" data-mail="senticx@foxmail.com" aria-label="复制邮箱 senticx@foxmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>senticx@foxmail.com</span><em>复制</em></button></div><div class="facts"><p>发现文章有错，或者想聊聊，可以在 <a href="https://github.com/Sentixxx" target="_blank" rel="noopener noreferrer">GitHub</a> 找到我，也可以用 <a href="/rss.xml">RSS</a> 订阅更新。</p>
+<main id="main">
+  <div class="plate"><img class="face" src="/img/avatar.webp?v=a988660666" width="44" height="44" alt=""><div><h1>Sentixxx</h1><p>把弄明白的事，好好写下来。</p></div><button type="button" data-open="all" aria-haspopup="dialog">名片</button></div>
+  <div class="quick"><button type="button" data-open="note" aria-haspopup="dialog">关于</button><button type="button" data-open="frame" aria-haspopup="dialog">在写什么</button><button type="button" data-open="mail" aria-haspopup="dialog">联系我</button><button type="button" data-open="plates" aria-haspopup="dialog">各平台</button></div>
+  <dialog id="card" tabindex="-1" aria-label="名片"><div class="card">
+    <button type="button" class="shut" data-shut aria-label="收起"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="who" data-in="note"><img class="face" src="/img/avatar.webp?v=a988660666" width="72" height="72" alt="Sentixxx 的头像"><div><p class="name">Sentixxx</p><p class="line">把弄明白的事，好好写下来。</p></div></div>
+    <section data-in="note" aria-labelledby="h-note"><h2 id="h-note">简介</h2>
+      <div class="intro"><p>我是 Sentixxx，这里是我的个人博客，记录点点滴滴。</p><p>想多了解一点我这个人，可以读<a href="/posts/tfmxb7/">小小回顾一下过去的大学四年</a>。</p></div></section>
+    <section data-in="note" aria-labelledby="h-now"><h2 id="h-now">最近写的</h2><ul class="now"><li><a href="/posts/tgqosx/"><span>WOB rainy75键盘踩坑</span><time datetime="2026-06-16">2026.06</time></a></li><li><a href="/posts/tgqkz7/"><span>AI 时代，什么样的软件还能留下用户？</span><time datetime="2026-06-16">2026.06</time></a></li><li><a href="/posts/tggeip/"><span>从一个状态栏到一套框架：AI 如何改变了软件的写法</span><time datetime="2026-06-11">2026.06</time></a></li></ul></section>
+    <section data-in="frame" aria-labelledby="h-frame"><h2 id="h-frame">在写什么</h2>
+      <ul class="kinds"><li><a href="/tags/排障/"><b>排障</b><span>排查问题的过程</span></a></li><li><a href="/categories/学习笔记/"><b>笔记</b><span>读论文和源码的笔记</span></a></li><li><a href="/tags/Agent/"><b>Agent</b><span>和 Agent 一起写代码的方法与教训</span></a></li></ul><div class="facts"><p>写得最多的是三类东西：排查问题的过程，读论文和源码的笔记，以及和 Agent 一起写代码的方法与教训。偶尔也有随记。</p><p>28 篇文章，6 个分类，从 2023 年写起。</p></div>
+      <ul class="years"><li><a href="/archives/#y2026"><b>2026</b><span>14 篇</span></a></li><li><a href="/archives/#y2025"><b>2025</b><span>13 篇</span></a></li><li><a href="/archives/#y2023"><b>2023</b><span>1 篇</span></a></li></ul></section>
+    <section data-in="mail" aria-labelledby="h-mail"><h2 id="h-mail">联系我</h2>
+      <button type="button" class="mail" data-mail="senticx@foxmail.com" aria-label="复制邮箱 senticx@foxmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>senticx@foxmail.com</span><em aria-live="polite">复制</em></button><div class="facts"><p>发现文章有错，或者想聊聊，可以在 <a href="https://github.com/Sentixxx" target="_blank" rel="noopener noreferrer">GitHub</a> 找到我，也可以用 <a href="/rss.xml">RSS</a> 订阅更新。</p>
 </div></section>
-  <section data-o="plates" aria-labelledby="h-plates"><h2><span id="h-plates">各平台</span><button type="button" data-see="plates" aria-label="在画面里看木牌">墙上的木牌</button></h2>
-    <div class="plates"><a href="https://github.com/Sentixxx" data-i="0" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://space.bilibili.com/12992364" data-i="1" rel="me noopener"><svg aria-hidden="true"><use href="#i-bilibili"/></svg>bilibili</a><a href="https://www.zhihu.com/people/sentix" data-i="2" rel="me noopener"><svg aria-hidden="true"><use href="#i-zhihu"/></svg>知乎</a><a href="/rss.xml" data-i="3" rel="me noopener"><svg aria-hidden="true"><use href="#i-rss"/></svg>RSS</a></div></section>
-  <section class="site" aria-labelledby="h-site"><h2><span id="h-site">关于这个站</span></h2><div class="facts"><p>文章都写在 Obsidian 里，由一个小脚本直接生成静态页面。没有框架，也没有统计和广告。</p>
+    <section data-in="plates" aria-labelledby="h-plates"><h2 id="h-plates">各平台</h2>
+      <div class="plates"><a href="https://github.com/Sentixxx" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://space.bilibili.com/12992364" rel="me noopener"><svg aria-hidden="true"><use href="#i-bilibili"/></svg>bilibili</a><a href="https://www.zhihu.com/people/sentix" rel="me noopener"><svg aria-hidden="true"><use href="#i-zhihu"/></svg>知乎</a><a href="/rss.xml" rel="me noopener"><svg aria-hidden="true"><use href="#i-rss"/></svg>RSS</a></div></section>
+    <section class="site" data-in="note" aria-labelledby="h-site"><h2 id="h-site">关于这个站</h2><div class="facts"><p>文章都写在 Obsidian 里，由一个小脚本直接生成静态页面。没有框架，也没有统计和广告。</p>
 <p>带 <a href="/tags/AI-GENERATED/">AI-GENERATED</a> 标签的文章有 AI 参与撰写。</p>
 <p>除特别说明外，文章采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 许可，转载请注明出处。</p>
 </div>
-    <p class="legal"><span>© 2025–2026 Sentixxx</span><a href="https://beian.miit.gov.cn" rel="noopener">沪ICP备2025112621号-1</a></p></section>
+      <p class="legal"><span>© 2025–2026 Sentixxx</span><a href="https://beian.miit.gov.cn" rel="noopener">沪ICP备2025112621号-1</a></p></section>
+  </div></dialog>
 </main>
 <div class="doorlight" aria-hidden="true"></div>
 <dialog id="search" aria-label="搜索文章" data-src="/search.json?v=acac5a9536">
