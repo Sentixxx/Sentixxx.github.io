@@ -1,430 +1,104 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>标签: 论文阅读 | 墨池码窖 | Sentixxx's Blog</title><meta name="author" content="Sentixxx"><meta name="copyright" content="Sentixxx"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="记录点点滴滴">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文阅读 | 林隙</title>
+<meta name="description" content="Sentixxx 的技术博客：分布式系统、网络排障，以及和 Agent 一起写代码时踩过的坑。">
+<link rel="canonical" href="https://blog.sentixx.top/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="墨池码窖 | Sentixxx's Blog">
+<meta property="og:title" content="论文阅读">
+<meta property="og:description" content="Sentixxx 的技术博客：分布式系统、网络排障，以及和 Agent 一起写代码时踩过的坑。">
 <meta property="og:url" content="https://blog.sentixx.top/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/">
-<meta property="og:site_name" content="墨池码窖 | Sentixxx's Blog">
-<meta property="og:description" content="记录点点滴滴">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://img.sentixx.top/2026/06/77d31ea0d9499bea27998a3dad6e6061.jpg">
-<meta property="article:author" content="Sentixxx">
-<meta property="article:tag" content="博客，技术，生活，记录">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://img.sentixx.top/2026/06/77d31ea0d9499bea27998a3dad6e6061.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://blog.sentixx.top/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""><link rel="preconnect" href="//busuanzi.ibruce.info"><meta name="google-site-verification" content="xPPGDBmsB6lrA0CjgdkkWl0aVW38-ffad9pLicXVq2k"><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        const data = { value }
-
-        if (ttl != null) {
-          data.expiry = Date.now() + ttl * 86400000
-        }
-
-        localStorage.setItem(key, JSON.stringify(data))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return
-
-        try {
-          const data = JSON.parse(itemStr)
-
-          if (data.expiry && Date.now() > data.expiry) {
-            localStorage.removeItem(key)
-            return
-          }
-
-          return data.value
-        } catch {
-          localStorage.removeItem(key)
-        }
-      }
-    }
-
-    const scriptCache = new Map()
-    const cssCache = new Map()
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => {
-        if (scriptCache.has(url)) {
-          return scriptCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const script = document.createElement('script')
-
-          script.src = url
-          script.async = true
-
-          for (const key in attr) {
-            script.setAttribute(key, attr[key])
-          }
-
-          script.onload = resolve
-          script.onerror = reject
-
-          document.head.appendChild(script)
-        })
-
-        scriptCache.set(url, promise)
-
-        return promise
-      },
-      getCSS: (url, id) => {
-        if (cssCache.has(url)) {
-          return cssCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const link = document.createElement('link')
-
-          link.rel = 'stylesheet'
-          link.href = url
-
-          if (id) {
-            link.id = id
-          }
-
-          link.onload = resolve
-          link.onerror = reject
-
-          document.head.appendChild(link)
-        })
-
-        cssCache.set(url, promise)
-
-        return promise
-      },
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-      const activateDarkMode = () => {
-        document.documentElement.dataset.theme = 'dark'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.dataset.theme = 'light'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#ffffff')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
+<meta property="og:site_name" content="林隙">
+<meta name="google-site-verification" content="xPPGDBmsB6lrA0CjgdkkWl0aVW38-ffad9pLicXVq2k">
+<meta name="color-scheme" content="light dark">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/title-sc-eab168830a.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 西文字体配合 preload 用 optional：赶不上首次绘制就这一页用系统字体，不在读到一半时换字跳行。 -->
+<style>@font-face{font-family:"Geist";src:url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Geist Mono";src:url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF}@font-face{font-family:"Newsreader";src:url("/assets/fonts/newsreader-latin-500.woff2") format("woff2");font-weight:400 700;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Title SC";src:url("/assets/fonts/title-sc-eab168830a.woff2") format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="/assets/site.css?v=4752501d77">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.ico" sizes="32x32">
+<link rel="alternate" type="application/rss+xml" title="林隙" href="/rss.xml">
+<link rel="alternate" type="application/atom+xml" title="林隙" href="/atom.xml">
+<script src="/assets/app/grove-2QGHP7UM.js" type="module"></script>
+</head>
+<body class="grove" data-theme="day" data-updated="2026-06-20">
+<!-- 第一笔就画对明暗，夜里打开不闪白。规则和 src/client/sky-model.js 一致：6 点到 19 点是白天。 -->
+<script>(function(){var q=new URLSearchParams(location.search).get('hour'),s=null,h=q?+q%24:new Date().getHours();try{s=localStorage.getItem('linxi-sky')}catch(e){}document.body.dataset.theme=!q&&(s==='day'||s==='night')?s:h>=6&&h<19?'day':'night'})()</script>
+<a class="skip" href="#main">跳到正文</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2 13.5 13.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.500" y="5.500" width="7.750" height="7.750" rx="1.750"/><path d="M10.500 3.250A1.500 1.500 0 0 0 9 2.750H4.250a1.500 1.500 0 0 0-1.500 1.500V9a1.500 1.500 0 0 0 .5 1.100"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.500 8.500 3 3 6-7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.750" y="5" width="18.500" height="14" rx="3"/><path d="m3.500 7.500 8.500 6 8.500-6"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle class="solid" cx="6.250" cy="17.750" r="1.750"/></symbol>
+  <symbol id="i-github" class="solid" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-bilibili" class="solid" viewBox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></symbol>
+  <symbol id="i-zhihu" class="solid" viewBox="0 0 24 24"><path d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 20 20"><path d="M4.6 15.6C3.4 8.6 8 3.8 16.6 3.6c.4 8.3-4.2 13.2-12 12zM3.3 17.2C6.4 13 9 10.3 12.200 8"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 20 20"><path d="M5.800 15.200a3.300 3.300 0 0 1-.3-6.600 4.600 4.600 0 0 1 8.900-.7 3.700 3.700 0 0 1-.3 7.300z"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 20 20"><path d="M5.800 12.200a3.300 3.300 0 0 1-.3-6.600 4.600 4.600 0 0 1 8.900-.7 3.700 3.700 0 0 1-.3 7.300zM7 15l-.8 2.200M10.400 15l-.8 2.200M13.800 15l-.8 2.200"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="M10 16.500v-12M5 9.200l5-5 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4.500 6.500 10l5.500 5.500"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-go" viewBox="0 0 20 20"><path d="M3.500 10h12.500M11.500 5.500 16 10l-4.500 4.500"/></symbol>
+  <symbol id="i-hut" viewBox="0 0 20 20"><path fill="var(--glow-window,#ffc266)" stroke="none" d="M6.300 11h2.700v2.600H6.300z"/><path d="M2.400 9.600 10 3.400l7.600 6.200M4.300 8.300v8.100h11.400V8.300M11.300 16.400v-4.600h2.400v4.600"/></symbol>
+</svg>
+<div class="horizon" aria-hidden="true"><i class="disc"></i><svg class="skyline" viewBox="0 0 1440 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path class="h1" d="M0 220V150Q120 74 240 130.5Q360 48.2 480 135.8Q600 77.8 720 138.3Q840 90.2 960 148.7Q1080 42.1 1200 141.9Q1320 59.2 1440 130.3Q1560 80.3 1680 145.8V220z"/><path class="h2" d="M0 220V176Q90 130.4 180 165.9Q270 134.9 360 164.3Q450 125.8 540 161.6Q630 90.6 720 163.7Q810 134.8 900 163.9Q990 144.3 1080 159.9Q1170 100.3 1260 169.6Q1350 99.2 1440 159.9Q1530 95.2 1620 172.3V220z"/><path class="h3" d="M0 175.4l5.5 11.6h-2.5l4.2 8.3h-2.8l3.3 7.7h-15.5l3.3 -7.7h-2.8l4.2 -8.3h-2.5zM55.9 156.1l8.3 17.5h-3.7l6.2 12.5h-4.2l5 11.6h-23.3l5 -11.6h-4.2l6.2 -12.5h-3.7zM78.5 154.8l9.1 19.1h-4.1l6.8 13.6h-4.5l5.4 12.7h-25.4l5.4 -12.7h-4.5l6.8 -13.6h-4.1zM109.5 144l11.3 23.8h-5.1l8.5 17h-5.7l6.8 15.9h-31.7l6.8 -15.9h-5.7l8.5 -17h-5.1zM136.5 165l6.8 14.3h-3.1l5.1 10.2h-3.4l4.1 9.6h-19.1l4.1 -9.6h-3.4l5.1 -10.2h-3.1zM180.2 150.5l10.3 21.7h-4.6l7.7 15.5h-5.2l6.2 14.5h-28.9l6.2 -14.5h-5.2l7.7 -15.5h-4.6zM202.8 143.3l11.4 24h-5.1l8.6 17.1h-5.7l6.8 16h-32l6.8 -16h-5.7l8.6 -17.1h-5.1zM227 169.5l6.4 13.5h-2.9l4.8 9.7h-3.2l3.9 9h-18l3.9 -9h-3.2l4.8 -9.7h-2.9zM274.5 174.7l5.3 11.1h-2.4l4 7.9h-2.6l3.2 7.4h-14.8l3.2 -7.4h-2.6l4 -7.9h-2.4zM283.9 151.8l10.1 21.2h-4.5l7.6 15.1h-5l6 14.1h-28.2l6 -14.1h-5l7.6 -15.1h-4.5zM318.5 151.1l10.1 21.2h-4.5l7.6 15.1h-5l6.1 14.1h-28.3l6.1 -14.1h-5l7.6 -15.1h-4.5zM361.3 165.4l6.3 13.3h-2.9l4.8 9.5h-3.2l3.8 8.9h-17.7l3.8 -8.9h-3.2l4.8 -9.5h-2.9zM401.6 166.9l6 12.7h-2.7l4.5 9h-3l3.6 8.4h-16.9l3.6 -8.4h-3l4.5 -9h-2.7zM427.8 161.8l7.2 15.1h-3.2l5.4 10.8h-3.6l4.3 10h-20.1l4.3 -10h-3.6l5.4 -10.8h-3.2zM459.6 147.8l11 23h-4.9l8.2 16.5h-5.5l6.6 15.4h-30.7l6.6 -15.4h-5.5l8.2 -16.5h-4.9zM472.8 153.4l10 20.9h-4.5l7.5 15h-5l6 14h-27.9l6 -14h-5l7.5 -15h-4.5zM519.7 172.2l6 12.6h-2.7l4.5 9h-3l3.6 8.4h-16.8l3.6 -8.4h-3l4.5 -9h-2.7zM553.4 140.4l11.6 24.4h-5.2l8.7 17.4h-5.8l7 16.2h-32.5l7 -16.2h-5.8l8.7 -17.4h-5.2zM568.9 149.5l9.8 20.6h-4.4l7.4 14.7h-4.9l5.9 13.7h-27.5l5.9 -13.7h-4.9l7.4 -14.7h-4.4zM620 139l11.6 24.3h-5.2l8.7 17.3h-5.8l6.9 16.2h-32.4l6.9 -16.2h-5.8l8.7 -17.3h-5.2zM643.1 153.3l9.3 19.4h-4.2l6.9 13.9h-4.6l5.6 13h-25.9l5.6 -13h-4.6l6.9 -13.9h-4.2zM664.3 161.6l8 16.8h-3.6l6 12h-4l4.8 11.2h-22.4l4.8 -11.2h-4l6 -12h-3.6zM690.8 147.2l11.2 23.5h-5l8.4 16.8h-5.6l6.7 15.7h-31.3l6.7 -15.7h-5.6l8.4 -16.8h-5zM725.9 148.6l9.6 20.1h-4.3l7.2 14.4h-4.8l5.8 13.4h-26.9l5.8 -13.4h-4.8l7.2 -14.4h-4.3zM755.3 143.3l11.4 24h-5.1l8.6 17.1h-5.7l6.9 16h-32l6.9 -16h-5.7l8.6 -17.1h-5.1zM796 140.8l11.4 23.9h-5.1l8.5 17.1h-5.7l6.8 15.9h-31.9l6.8 -15.9h-5.7l8.5 -17.1h-5.1zM830.3 169.6l6.1 12.7h-2.7l4.5 9.1h-3l3.6 8.5h-17l3.6 -8.5h-3l4.5 -9.1h-2.7zM852.6 158.5l8.4 17.6h-3.8l6.3 12.6h-4.2l5 11.7h-23.5l5 -11.7h-4.2l6.3 -12.6h-3.8zM878.8 170.5l6.2 13.1h-2.8l4.7 9.3h-3.1l3.7 8.7h-17.4l3.7 -8.7h-3.1l4.7 -9.3h-2.8zM910.2 174.9l5.7 12.1h-2.6l4.3 8.6h-2.9l3.4 8h-16.1l3.4 -8h-2.9l4.3 -8.6h-2.6zM961.3 156.6l7.9 16.6h-3.6l5.9 11.9h-4l4.7 11.1h-22.2l4.7 -11.1h-4l5.9 -11.9h-3.6zM978.3 146.6l11.4 23.9h-5.1l8.5 17h-5.7l6.8 15.9h-31.8l6.8 -15.9h-5.7l8.5 -17h-5.1zM1011.7 144.4l11.1 23.3h-5l8.3 16.6h-5.5l6.6 15.5h-31l6.6 -15.5h-5.5l8.3 -16.6h-5zM1051.5 130.1l14.2 29.9h-6.4l10.7 21.3h-7.1l8.5 19.9h-39.8l8.5 -19.9h-7.1l10.7 -21.3h-6.4zM1068.2 155.6l8.8 18.6h-4l6.6 13.3h-4.4l5.3 12.4h-24.7l5.3 -12.4h-4.4l6.6 -13.3h-4zM1096.2 151l10 21.1h-4.5l7.5 15h-5l6 14h-28.1l6 -14h-5l7.5 -15h-4.5zM1136.7 139.5l12.7 26.6h-5.7l9.5 19h-6.3l7.6 17.7h-35.4l7.6 -17.7h-6.3l9.5 -19h-5.7zM1166.9 146.9l10.4 21.8h-4.7l7.8 15.6h-5.2l6.2 14.5h-29.1l6.2 -14.5h-5.2l7.8 -15.6h-4.7zM1195.7 135.8l12.9 27h-5.8l9.7 19.3h-6.4l7.7 18h-36l7.7 -18h-6.4l9.7 -19.3h-5.8zM1243 127.7l13.7 28.8h-6.2l10.3 20.6h-6.9l8.2 19.2h-38.4l8.2 -19.2h-6.9l10.3 -20.6h-6.2zM1276 151.3l10.4 21.8h-4.7l7.8 15.6h-5.2l6.2 14.6h-29.1l6.2 -14.6h-5.2l7.8 -15.6h-4.7zM1299.1 140l12.2 25.7h-5.5l9.2 18.3h-6.1l7.3 17.1h-34.2l7.3 -17.1h-6.1l9.2 -18.3h-5.5zM1338.5 133.3l13.3 28h-6l10 20h-6.7l8 18.7h-37.4l8 -18.7h-6.7l10 -20h-6zM1349.2 130.7l14.5 30.5h-6.5l10.9 21.8h-7.3l8.7 20.3h-40.7l8.7 -20.3h-7.3l10.9 -21.8h-6.5zM1396.4 132.6l13.9 29.2h-6.3l10.4 20.9h-7l8.3 19.5h-38.9l8.3 -19.5h-7l10.4 -20.9h-6.3zM1434.6 146.2l11.5 24.2h-5.2l8.6 17.3h-5.8l6.9 16.1h-32.2l6.9 -16.1h-5.8l8.6 -17.3h-5.2z"/><g transform="translate(1300 204)"><path class="tk" d="M-4 6C-2-20-2-40-2 -48.1h4C2-40 2-20 4 6z"/><g class="cr"><ellipse cy="-62.5" rx="38.5" ry="28.9"/><ellipse cx="-22.5" cy="-49.7" rx="22.5" ry="17.6"/><ellipse cx="22.5" cy="-51.3" rx="22.5" ry="17.6"/></g></g><g transform="translate(1150 204)"><path class="tk" d="M-4 6C-2-20-2-40-2 -43.3h4C2-40 2-20 4 6z"/><g class="cr"><ellipse cy="-56.3" rx="34.6" ry="26"/><ellipse cx="-20.2" cy="-44.7" rx="20.2" ry="15.9"/><ellipse cx="20.2" cy="-46.2" rx="20.2" ry="15.9"/></g></g><path class="h4" d="M0 220V210Q144 191.5 288 206.8Q432 204.7 576 206.4Q720 189.8 864 206.8Q1008 192.4 1152 209Q1296 193.2 1440 207.5Q1584 201.1 1728 208.7V220z"/></svg></div>
+<div class="air" aria-hidden="true"><div class="drizzle"></div></div>
+<header class="top">
+  <a class="brand" href="/"><b>林隙</b><small>Sentixxx</small></a>
+  <nav aria-label="主导航"><a href="/">文章</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/" aria-current="page">标签</a><a href="/about/">关于</a></nav>
+  <div class="tools">
+    <button class="find" type="button" data-search aria-label="搜索文章"><svg aria-hidden="true"><use href="#i-search"/></svg><span>搜索文章</span><kbd>⌘K</kbd></button>
+    <div class="sky">
+      <div id="wx" role="group" aria-label="天气"><button type="button" data-wx="auto" aria-pressed="false" aria-label="自动" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-auto"/></svg></button><button type="button" data-wx="sun" aria-pressed="false" aria-label="晴" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-clear"/></svg></button><button type="button" data-wx="cloud" aria-pressed="false" aria-label="多云" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-cloud"/></svg></button><button type="button" data-wx="rain" aria-pressed="false" aria-label="细雨" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-rain"/></svg></button></div>
+      <p class="say" id="wx-say"></p>
+    </div>
     
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
+    <div class="sky">
+      <button class="icon" id="theme" type="button" data-flip aria-label="切到夜里" aria-describedby="sky-say"><svg class="sun" aria-hidden="true"><use href="#i-clear"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <p class="say" id="sky-say"><span></span><button id="follow" type="button" hidden>随时间</button></p>
+    </div>
+  </div>
   
-    })()
-  </script><script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle = window.adsbygoogle || []).push({
-  google_ad_client: 'ca-pub-5685560564188912',
-  enable_page_level_ads: 'true'
-});</script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-NECWQZCES3"></script><script>window.dataLayer = window.dataLayer || []
-function gtag(){dataLayer.push(arguments)}
-gtag('js', new Date())
-gtag('config', 'G-NECWQZCES3')
-btf.addGlobalFn('pjaxComplete', () => {
-  gtag('config', 'G-NECWQZCES3', {'page_path': window.location.pathname})
-}, 'google_analytics')
-</script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: {"limitCount":500,"languages":{"author":"作者: Sentixxx","link":"链接: ","source":"来源: 墨池码窖 | Sentixxx's Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
-  lightbox: 'null',
-  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '标签: 论文阅读',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'tag'
-}</script><link rel="stylesheet" href="/css/callout_blocks.css"><!-- hexo injector head_end start --><style>.callout[data-callout="diary"] {
-  --callout-color: 46, 127, 104;
-  --callout-border-width: 1px;
-  --callout-border-opacity: 0.18;
-  position: relative;
-  margin: 1.25rem 0 1.5rem;
-  padding: 14px 16px 12px;
-  overflow: hidden;
-  border-color: rgba(var(--callout-color), 0.26);
-  border-left: 4px solid rgba(var(--callout-color), 0.7);
-  border-radius: 8px;
-  background:
-    radial-gradient(circle at 10% 0%, rgba(var(--callout-color), 0.13), transparent 32%),
-    radial-gradient(circle at 88% 18%, rgba(126, 164, 255, 0.11), transparent 30%),
-    linear-gradient(135deg, rgba(var(--callout-color), 0.06), rgba(var(--callout-color), 0.018)),
-    var(--background-primary, #fff);
-  background-size: 180% 180%, 170% 170%, 100% 100%, 100% 100%;
-  box-shadow: 0 10px 28px rgba(var(--callout-color), 0.08);
-  mix-blend-mode: normal;
-  animation: diary-callout-ambient 9s ease-in-out infinite alternate;
-}
-
-.callout[data-callout="diary"]::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(var(--callout-color), 0.76), rgba(126, 164, 255, 0.58), transparent);
-  background-size: 240% 100%;
-  animation: diary-callout-line 4.8s ease-in-out infinite;
-}
-
-.callout[data-callout="diary"]::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: linear-gradient(180deg, rgba(var(--callout-color), 0.18), rgba(var(--callout-color), 0.9), rgba(var(--callout-color), 0.18));
-  filter: blur(0.2px);
-  animation: diary-callout-pulse 3.4s ease-in-out infinite;
-}
-
-.callout[data-callout="diary"] .callout-icon,
-.callout[data-callout="diary"] .callout-title-icon {
-  display: none;
-}
-
-.callout[data-callout="diary"] .callout-title {
-  position: relative;
-  z-index: 1;
-  align-items: baseline;
-  gap: 0;
-  color: var(--text-normal, #242424);
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.callout[data-callout="diary"] .callout-title-inner {
-  font-weight: 700;
-}
-
-.callout[data-callout="diary"] .callout-content {
-  position: relative;
-  z-index: 1;
-  padding-top: 6px;
-}
-
-.callout[data-callout="diary"] .callout-content p {
-  margin: 0;
-  color: var(--text-muted, #666);
-  font-size: 0.86rem;
-  line-height: 1.9;
-}
-
-.callout[data-callout="diary"] code {
-  position: relative;
-  display: inline-block;
-  margin: 0 0.08rem;
-  padding: 0.1em 0.48em;
-  overflow: hidden;
-  border: 1px solid rgba(var(--callout-color), 0.18);
-  border-radius: 999px;
-  background:
-    linear-gradient(120deg, rgba(var(--callout-color), 0.06), rgba(var(--callout-color), 0.13), rgba(var(--callout-color), 0.06)),
-    rgba(var(--callout-color), 0.045);
-  background-size: 210% 100%;
-  color: var(--text-normal, #242424);
-  font-size: 0.84em;
-  font-variant-numeric: tabular-nums;
-  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
-  animation: diary-chip-flow 6s ease-in-out infinite;
-}
-
-.callout[data-callout="diary"] code:hover {
-  border-color: rgba(var(--callout-color), 0.42);
-  background-color: rgba(var(--callout-color), 0.1);
-  transform: translateY(-1px);
-}
-
-@keyframes diary-callout-ambient {
-  from {
-    background-position: 0% 0%, 100% 0%, 0 0, 0 0;
-  }
-  to {
-    background-position: 100% 80%, 0% 100%, 0 0, 0 0;
-  }
-}
-
-@keyframes diary-callout-line {
-  0% {
-    background-position: 240% 0;
-    opacity: 0.28;
-  }
-  45% {
-    opacity: 0.9;
-  }
-  100% {
-    background-position: -240% 0;
-    opacity: 0.28;
-  }
-}
-
-@keyframes diary-callout-pulse {
-  0%, 100% {
-    opacity: 0.38;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes diary-chip-flow {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .callout[data-callout="diary"],
-  .callout[data-callout="diary"]::before,
-  .callout[data-callout="diary"]::after,
-  .callout[data-callout="diary"] code {
-    animation: none;
-  }
-}
-</style><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="墨池码窖 | Sentixxx's Blog" type="application/atom+xml">
-</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/77d31ea0d9499bea27998a3dad6e6061.jpg&quot;" alt="avatar" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-320.webp 320w, https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-640.webp 400w" sizes="110px" decoding="async"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">28</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">98</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(https://img.sentixx.top/_optimized/v1/4069c9d8f1d4ecf33beb75ae-1920.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">墨池码窖 | Sentixxx's Blog</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">论文阅读</h1></div></header><main class="layout" id="content-inner"><div id="tag"><div class="article-sort-title">标签 - 论文阅读</div><div class="article-sort"><div class="article-sort-item year">2026</div><div class="article-sort-item"><a class="article-sort-item-img" href="/posts/tahkyp/" title="论文阅读：The Google File System"><img src="https://img.sentixx.top/_optimized/v1/ead5f01c2e6ade0c3f16e9ce-640.webp" alt="论文阅读：The Google File System" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/pic20260215212950799.png&quot;" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/ead5f01c2e6ade0c3f16e9ce-320.webp 320w, https://img.sentixx.top/_optimized/v1/ead5f01c2e6ade0c3f16e9ce-640.webp 640w, https://img.sentixx.top/_optimized/v1/ead5f01c2e6ade0c3f16e9ce-1280.webp 1228w" sizes="(max-width: 768px) 100vw, 420px" decoding="async"></a><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-02-15T06:06:00.000Z" title="发表于 2026-02-15 14:06:00">2026-02-15</time></div><a class="article-sort-item-title" href="/posts/tahkyp/" title="论文阅读：The Google File System">论文阅读：The Google File System</a></div></div><div class="article-sort-item year">2025</div><div class="article-sort-item"><a class="article-sort-item-img" href="/posts/37682/" title="论文阅读：MapReduce"><img src="https://img.sentixx.top/_optimized/v1/29b3653d692d1882b230a143-640.webp" alt="论文阅读：MapReduce" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/pic/20251210151110740.png&quot;" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/29b3653d692d1882b230a143-320.webp 320w, https://img.sentixx.top/_optimized/v1/29b3653d692d1882b230a143-640.webp 640w, https://img.sentixx.top/_optimized/v1/29b3653d692d1882b230a143-1280.webp 1068w" sizes="(max-width: 768px) 100vw, 420px" decoding="async"></a><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2025-12-10T06:45:00.000Z" title="发表于 2025-12-10 14:45:00">2025-12-10</time></div><a class="article-sort-item-title" href="/posts/37682/" title="论文阅读：MapReduce">论文阅读：MapReduce</a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/77d31ea0d9499bea27998a3dad6e6061.jpg&quot;" alt="avatar" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-320.webp 320w, https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-640.webp 400w" sizes="110px" decoding="async"></div><div class="author-info-name">Sentixxx</div><div class="author-info-description">记录点点滴滴</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">28</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">98</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Sentixxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fa fa-rss" style="color: #ff6600;"></i></a><a class="social-icon" href="https://github.com/Sentixxx" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:senticx@foxmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://space.bilibili.com/12992364" target="_blank" title="bilibili"><i class="fab fa-bilibili" style="color: #74c0fC;"></i></a><a class="social-icon" href="https://www.zhihu.com/people/sentix" target="_blank" title="zhihu"><i class="fab fa-zhihu" style="color: #008EFF;"></i></a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/tgqosx/" title="WOB rainy75键盘踩坑"><img src="https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/fcb9e9bc18973f7b1e2a772f9c48650d.JPG&quot;" alt="WOB rainy75键盘踩坑" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-320.webp 320w, https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-640.webp 640w, https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-1280.webp 1280w, https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-1920.webp 1920w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tgqosx/" title="WOB rainy75键盘踩坑">WOB rainy75键盘踩坑</a><time datetime="2026-06-16T04:29:00.000Z" title="发表于 2026-06-16 12:29:00">2026-06-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/tgqkz7/" title="AI 时代，什么样的软件还能留下用户？"><img src="https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/65278b91365ae2d07ba765b8428e88dd.png&quot;" alt="AI 时代，什么样的软件还能留下用户？" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-320.webp 320w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-640.webp 640w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-1280.webp 1280w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-1920.webp 1920w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tgqkz7/" title="AI 时代，什么样的软件还能留下用户？">AI 时代，什么样的软件还能留下用户？</a><time datetime="2026-06-16T03:06:00.000Z" title="发表于 2026-06-16 11:06:00">2026-06-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/tggeip/" title="从一个状态栏到一套框架：AI 如何改变了软件的写法"><img class="cover-fit-contain" src="https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/5d2497647f27acd6118d3aa93bd16c30.png&quot;" alt="从一个状态栏到一套框架：AI 如何改变了软件的写法" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-320.webp 320w, https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-640.webp 640w, https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-1280.webp 1280w, https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-1920.webp 1369w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tggeip/" title="从一个状态栏到一套框架：AI 如何改变了软件的写法">从一个状态栏到一套框架：AI 如何改变了软件的写法</a><time datetime="2026-06-11T06:11:00.000Z" title="发表于 2026-06-11 14:11:00">2026-06-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/tg7p64/" title="谈谈Codex的一些坑"><img src="https://img.sentixx.top/_optimized/v1/02a740d233a02ac0b4f2b596-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://pixiv.re/77884053.jpg&quot;" alt="谈谈Codex的一些坑" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/02a740d233a02ac0b4f2b596-320.webp 320w, https://img.sentixx.top/_optimized/v1/02a740d233a02ac0b4f2b596-640.webp 640w, https://img.sentixx.top/_optimized/v1/02a740d233a02ac0b4f2b596-1280.webp 1026w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tg7p64/" title="谈谈Codex的一些坑">谈谈Codex的一些坑</a><time datetime="2026-06-05T22:22:00.000Z" title="发表于 2026-06-06 06:22:00">2026-06-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/tft9gu/" title="github 图床迁移记录"><img src="https://img.sentixx.top/_optimized/v1/c1d5b00830d6ab0dedb00bc9-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/pic/8dc8caf1b137b1db4055283c5b0c8be6_720.png&quot;" alt="github 图床迁移记录" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/c1d5b00830d6ab0dedb00bc9-320.webp 320w, https://img.sentixx.top/_optimized/v1/c1d5b00830d6ab0dedb00bc9-640.webp 640w, https://img.sentixx.top/_optimized/v1/c1d5b00830d6ab0dedb00bc9-1280.webp 1182w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tft9gu/" title="github 图床迁移记录">github 图床迁移记录</a><time datetime="2026-05-29T18:17:00.000Z" title="发表于 2026-05-30 02:17:00">2026-05-30</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
-          <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%B8%AA%E4%BA%BA%E6%97%A5%E8%AE%B0/"><span class="card-category-list-name">个人日记</span><span class="card-category-list-count">4</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><span class="card-category-list-name">学习笔记</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%B7%A5%E7%A8%8B%E6%96%B9%E6%B3%95/"><span class="card-category-list-name">工程方法</span><span class="card-category-list-count">4</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%BD%92%E6%A1%A3%E6%B5%8B%E8%AF%95/"><span class="card-category-list-name">归档测试</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"><span class="card-category-list-name">技术实践</span><span class="card-category-list-count">14</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E9%9A%8F%E7%AC%94%E8%AF%84%E8%AE%BA/"><span class="card-category-list-name">随笔评论</span><span class="card-category-list-count">2</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/PicGo/" style="font-size: 1.1em; color: #999">PicGo</a> <a href="/tags/Rainy75/" style="font-size: 1.1em; color: #999">Rainy75</a> <a href="/tags/%E5%B7%A5%E5%85%B7%E8%A7%82%E5%AF%9F/" style="font-size: 1.1em; color: #999">工具观察</a> <a href="/tags/%E5%BC%80%E6%BA%90%E8%BD%AF%E4%BB%B6/" style="font-size: 1.1em; color: #999">开源软件</a> <a href="/tags/%E9%98%BF%E9%87%8C%E4%BA%91OSS/" style="font-size: 1.1em; color: #999">阿里云OSS</a> <a href="/tags/%E9%A1%B9%E7%9B%AE%E8%A7%84%E5%88%99/" style="font-size: 1.1em; color: #999">项目规则</a> <a href="/tags/SIGPIPE/" style="font-size: 1.1em; color: #999">SIGPIPE</a> <a href="/tags/%E6%B8%B2%E6%9F%93%E6%B5%8B%E8%AF%95/" style="font-size: 1.1em; color: #999">渲染测试</a> <a href="/tags/CSharp/" style="font-size: 1.1em; color: #999">CSharp</a> <a href="/tags/CommonMark/" style="font-size: 1.1em; color: #999">CommonMark</a> <a href="/tags/%E5%A4%A7%E5%AD%A6/" style="font-size: 1.1em; color: #999">大学</a> <a href="/tags/ARM/" style="font-size: 1.1em; color: #999">ARM</a> <a href="/tags/Frontmatter/" style="font-size: 1.1em; color: #999">Frontmatter</a> <a href="/tags/VibeCoding/" style="font-size: 1.37em; color: #99a4b2">VibeCoding</a> <a href="/tags/MapReduce/" style="font-size: 1.1em; color: #999">MapReduce</a> <a href="/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/" style="font-size: 1.23em; color: #999ea6">论文阅读</a> <a href="/tags/AI-GENERATED/" style="font-size: 1.5em; color: #99a9bf">AI-GENERATED</a> <a href="/tags/%E8%BF%81%E7%A7%BB/" style="font-size: 1.1em; color: #999">迁移</a> <a href="/tags/%E6%BA%90%E7%A0%81%E9%98%85%E8%AF%BB/" style="font-size: 1.1em; color: #999">源码阅读</a> <a href="/tags/%E5%9B%BE%E7%89%87%E8%BF%81%E7%A7%BB/" style="font-size: 1.1em; color: #999">图片迁移</a> <a href="/tags/C-CLI/" style="font-size: 1.1em; color: #999">C++/CLI</a> <a href="/tags/%E7%A7%81%E6%9C%89%E6%BA%90/" style="font-size: 1.1em; color: #999">私有源</a> <a href="/tags/TCP/" style="font-size: 1.1em; color: #999">TCP</a> <a href="/tags/Workflow/" style="font-size: 1.1em; color: #999">Workflow</a> <a href="/tags/%E6%8A%80%E6%9C%AF%E5%80%BA/" style="font-size: 1.1em; color: #999">技术债</a> <a href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" style="font-size: 1.1em; color: #999">环境配置</a> <a href="/tags/%E7%BD%91%E7%BB%9C/" style="font-size: 1.1em; color: #999">网络</a> <a href="/tags/GFS/" style="font-size: 1.1em; color: #999">GFS</a> <a href="/tags/%E9%94%AE%E7%9B%98%E6%94%B9%E9%94%AE/" style="font-size: 1.1em; color: #999">键盘改键</a> <a href="/tags/CloudflareR2/" style="font-size: 1.1em; color: #999">CloudflareR2</a> <a href="/tags/Nexus/" style="font-size: 1.1em; color: #999">Nexus</a> <a href="/tags/%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8/" style="font-size: 1.23em; color: #999ea6">对象存储</a> <a href="/tags/%E5%B7%A5%E7%A8%8B%E8%A7%84%E8%8C%83/" style="font-size: 1.1em; color: #999">工程规范</a> <a href="/tags/%E6%9C%BA%E6%A2%B0%E9%94%AE%E7%9B%98/" style="font-size: 1.1em; color: #999">机械键盘</a> <a href="/tags/%E4%BA%92%E6%93%8D%E4%BD%9C/" style="font-size: 1.1em; color: #999">互操作</a> <a href="/tags/GitHubPlugin/" style="font-size: 1.1em; color: #999">GitHubPlugin</a> <a href="/tags/%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/" style="font-size: 1.1em; color: #999">网络编程</a> <a href="/tags/C/" style="font-size: 1.1em; color: #999">C</a> <a href="/tags/%E7%BD%91%E7%BB%9C%E6%8E%92%E9%9A%9C/" style="font-size: 1.1em; color: #999">网络排障</a> <a href="/tags/WSL2/" style="font-size: 1.1em; color: #999">WSL2</a></div></div><div class="card-widget card-archives">
-    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span><a class="card-more-btn" href="/archives/" title="查看更多">
-            <i class="fas fa-angle-right"></i>
-          </a></div>
+</header>
+<main id="main" class="wrap">
+  <header class="lede">
+    <p class="crumb"><a href="/tags/">标签</a></p>
+    <h1>论文阅读</h1>
+    <p>带有这个标签的文章有 2 篇。</p>
+  </header>
   
-    <ul class="card-archive-list">
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/06/">
-            <span class="card-archive-list-date">
-              六月 2026
-            </span>
-            <span class="card-archive-list-count">4</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/05/">
-            <span class="card-archive-list-date">
-              五月 2026
-            </span>
-            <span class="card-archive-list-count">4</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/04/">
-            <span class="card-archive-list-date">
-              四月 2026
-            </span>
-            <span class="card-archive-list-count">5</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/02/">
-            <span class="card-archive-list-date">
-              二月 2026
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/12/">
-            <span class="card-archive-list-date">
-              十二月 2025
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/03/">
-            <span class="card-archive-list-date">
-              三月 2025
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/02/">
-            <span class="card-archive-list-date">
-              二月 2025
-            </span>
-            <span class="card-archive-list-count">3</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/01/">
-            <span class="card-archive-list-date">
-              一月 2025
-            </span>
-            <span class="card-archive-list-count">8</span>
-          </a>
-        </li>
-      
-    </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">28</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastpushdate="2027-01-01T05:32:00.889Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2025 - 2027 By Sentixxx</span></div><div class="footer_custom_text"><a href="https://beian.miit.gov.cn" target="_blank">沪ICP备2025112621号-1</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"></div><script async="" data-pjax="" src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索" type="text"></div><hr><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><!-- hexo injector body_end start --><script>(function(){if(!document.querySelector("pre.mermaid"))return;var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";s.onload=function(){window.mermaid.initialize({startOnLoad:false,theme:"dark"});window.mermaid.run({querySelector:"pre.mermaid"});};document.head.appendChild(s);})();</script><!-- hexo injector body_end end --></body></html>
+  <section class="year" id="y2026" aria-labelledby="t2026">
+    <header><svg class="year-tree" viewBox="0 0 160 170" aria-hidden="true"><path class="tk" d="M75.4 170C78.4 146 78.4 134 78.9 105.5h2.1C81.6 134 81.6 146 84.6 170z"/><path class="br" d="M80 134Q75.9 126.6 66.3 118.2M80 129.8Q83.8 122.4 92.6 114"/><g class="cr"><circle cx="99.5" cy="97.6" r="13.7"/><circle cx="89.4" cy="106.5" r="13.9"/><circle cx="78.7" cy="108.1" r="12.1"/><circle cx="59.7" cy="99.8" r="13.7"/><circle cx="63.4" cy="91.2" r="10"/><circle cx="70.7" cy="83.8" r="13.5"/><circle cx="82.8" cy="82" r="11.6"/><circle cx="100" cy="88.9" r="13.3"/><circle cx="80" cy="95" r="17.9"/></g><g class="cl"><circle cx="95.7" cy="93.5" r="8.5"/><circle cx="85.5" cy="102.4" r="8.6"/><circle cx="75.3" cy="104.5" r="7.5"/><circle cx="55.9" cy="95.7" r="8.5"/><circle cx="60.6" cy="88.2" r="6.2"/></g></svg><h2 id="t2026">2026</h2><p>1 篇</p></header>
+    <div class="limb"><h3>2 月</h3><ul><li><a href="/posts/tahkyp/" data-eco="trunk"><svg class="mark" viewBox="0 0 26 20" aria-hidden="true"><path class="b" d="M9 19c1.500-5 1.200-9 0-13L5 2.500l5.500 2L13 1l2.500 3.500 5.500-2L17 6c-1.200 4-1.500 8 0 13z"/><path class="v" d="M12 17c.5-4 .4-7 0-10M14.500 15c-.2-2.500-.1-4.500.3-6.500"/></svg><span class="what"><b>论文阅读：The Google File System</b><span>GFS 深度笔记：一文读懂分布式系统如何平衡性能与一致性</span></span><span class="when"><em>学习笔记</em><time datetime="2026-02-15">02-15</time></span></a></li></ul></div>
+  </section>
+  <section class="year" id="y2025" aria-labelledby="t2025">
+    <header><svg class="year-tree" viewBox="0 0 160 170" aria-hidden="true"><path class="tk" d="M75.4 170C78.4 146 78.4 134 78.9 105.5h2.1C81.6 134 81.6 146 84.6 170z"/><path class="br" d="M80 134Q75.9 126.6 66.3 118.2M80 129.8Q83.8 122.4 92.6 114"/><g class="cr"><circle cx="98.8" cy="97.6" r="14.6"/><circle cx="86" cy="107.2" r="13.6"/><circle cx="79.3" cy="108.1" r="10.3"/><circle cx="65" cy="100.4" r="12.7"/><circle cx="64.1" cy="90.6" r="14.2"/><circle cx="74.1" cy="82.4" r="11.3"/><circle cx="86.8" cy="82.5" r="13.5"/><circle cx="97.8" cy="90.3" r="14.5"/><circle cx="80" cy="95" r="17.9"/></g><g class="cl"><circle cx="94.7" cy="93.2" r="9.1"/><circle cx="82.2" cy="103.1" r="8.4"/><circle cx="76.5" cy="105" r="6.4"/><circle cx="61.4" cy="96.6" r="7.9"/><circle cx="60.1" cy="86.3" r="8.8"/></g></svg><h2 id="t2025">2025</h2><p>1 篇</p></header>
+    <div class="limb"><h3>12 月</h3><ul><li><a href="/posts/37682/" data-eco="trunk"><svg class="mark" viewBox="0 0 26 20" aria-hidden="true"><path class="b" d="M9 19c1.500-5 1.200-9 0-13L5 2.500l5.500 2L13 1l2.500 3.500 5.500-2L17 6c-1.200 4-1.500 8 0 13z"/><path class="v" d="M12 17c.5-4 .4-7 0-10M14.500 15c-.2-2.500-.1-4.500.3-6.500"/></svg><span class="what"><b>论文阅读：MapReduce</b><span>阅读MapReduce的学习笔记</span></span><span class="when"><em>学习笔记</em><time datetime="2025-12-10">12-10</time></span></a></li></ul></div>
+  </section>
+  
+  
+  
+  
+</main>
+<footer class="foot">
+  <nav aria-label="联系与订阅"><a href="https://github.com/Sentixxx" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://space.bilibili.com/12992364" rel="me noopener"><svg aria-hidden="true"><use href="#i-bilibili"/></svg>bilibili</a><a href="https://www.zhihu.com/people/sentix" rel="me noopener"><svg aria-hidden="true"><use href="#i-zhihu"/></svg>知乎</a><a href="mailto:senticx@foxmail.com" rel="me noopener"><svg aria-hidden="true"><use href="#i-mail"/></svg>邮件</a><a href="/rss.xml" rel="me noopener"><svg aria-hidden="true"><use href="#i-rss"/></svg>RSS</a></nav>
+  <p><span>© 2025–2026 Sentixxx</span><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noopener">CC BY-NC-SA 4.0</a><a href="https://beian.miit.gov.cn" rel="noopener">沪ICP备2025112621号-1</a></p>
+</footer>
+<dialog id="search" aria-label="搜索文章" data-src="/search.json?v=acac5a9536">
+  <input type="search" placeholder="搜标题、标签、分类或正文" aria-label="搜索文章" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  <p class="count" role="status"></p>
+  <ul class="results"></ul>
+</dialog>
+<p id="toast" role="status"></p>
+</body>
+</html>

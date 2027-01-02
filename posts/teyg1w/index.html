@@ -1,446 +1,253 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>聊聊我的 VibeCoding 环境配置记录 | 墨池码窖 | Sentixxx's Blog</title><meta name="author" content="Sentixxx"><meta name="copyright" content="Sentixxx"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="正如之前所提，我为适配 ClaudeCode 专门配置了一套沙盒体系。最近，我打算借此机会系统地梳理一下这套环境目前的搭建现状与进展。 如果从一个完整的视角来看，这套体系其实应该分为沙盒、宿主机以及本地机器。  宿主机 我的宿主机是一台 MacOS 设备。也正是如此，其实不太需要过分担心最近 Linux 内核连发的那些 CVE 漏洞，因此直接选用 Docker 作为沙盒方案。 在宿主机层面，主要做">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聊聊我的 VibeCoding 环境配置记录 | 林隙</title>
+<meta name="description" content="之前提过，我为了适配 ClaudeCode 专门配置了一套沙盒，这里记录一下这套环境目前的搭建情况。 完整来看，它分为沙盒、宿主机以及本地机器三部分。">
+<link rel="canonical" href="https://blog.sentixx.top/posts/teyg1w/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="聊聊我的 VibeCoding 环境配置记录">
+<meta property="og:description" content="之前提过，我为了适配 ClaudeCode 专门配置了一套沙盒，这里记录一下这套环境目前的搭建情况。 完整来看，它分为沙盒、宿主机以及本地机器三部分。">
 <meta property="og:url" content="https://blog.sentixx.top/posts/teyg1w/">
-<meta property="og:site_name" content="墨池码窖 | Sentixxx's Blog">
-<meta property="og:description" content="正如之前所提，我为适配 ClaudeCode 专门配置了一套沙盒体系。最近，我打算借此机会系统地梳理一下这套环境目前的搭建现状与进展。 如果从一个完整的视角来看，这套体系其实应该分为沙盒、宿主机以及本地机器。  宿主机 我的宿主机是一台 MacOS 设备。也正是如此，其实不太需要过分担心最近 Linux 内核连发的那些 CVE 漏洞，因此直接选用 Docker 作为沙盒方案。 在宿主机层面，主要做">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://img.sentixx.top/pic/20260513120916741.png">
-<meta property="article:published_time" content="2026-05-13T02:53:00.000Z">
-<meta property="article:modified_time" content="2026-05-29T18:59:15.000Z">
-<meta property="article:author" content="Sentixxx">
-<meta property="article:tag" content="Agent">
-<meta property="article:tag" content="VibeCoding">
-<meta property="article:tag" content="工具链">
-<meta property="article:tag" content="开发环境">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://img.sentixx.top/pic/20260513120916741.png"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "聊聊我的 VibeCoding 环境配置记录",
-  "url": "https://blog.sentixx.top/posts/teyg1w/",
-  "image": "https://img.sentixx.top/pic/20260513120916741.png",
-  "datePublished": "2026-05-13T02:53:00.000Z",
-  "dateModified": "2026-05-29T18:59:15.000Z",
-  "author": [
-    {
-      "@type": "Person",
-      "name": "Sentixxx",
-      "url": "https://blog.sentixx.top/"
-    }
-  ]
-}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://blog.sentixx.top/posts/teyg1w/"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""><link rel="preconnect" href="//busuanzi.ibruce.info"><meta name="google-site-verification" content="xPPGDBmsB6lrA0CjgdkkWl0aVW38-ffad9pLicXVq2k"><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        const data = { value }
-
-        if (ttl != null) {
-          data.expiry = Date.now() + ttl * 86400000
-        }
-
-        localStorage.setItem(key, JSON.stringify(data))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return
-
-        try {
-          const data = JSON.parse(itemStr)
-
-          if (data.expiry && Date.now() > data.expiry) {
-            localStorage.removeItem(key)
-            return
-          }
-
-          return data.value
-        } catch {
-          localStorage.removeItem(key)
-        }
-      }
-    }
-
-    const scriptCache = new Map()
-    const cssCache = new Map()
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => {
-        if (scriptCache.has(url)) {
-          return scriptCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const script = document.createElement('script')
-
-          script.src = url
-          script.async = true
-
-          for (const key in attr) {
-            script.setAttribute(key, attr[key])
-          }
-
-          script.onload = resolve
-          script.onerror = reject
-
-          document.head.appendChild(script)
-        })
-
-        scriptCache.set(url, promise)
-
-        return promise
-      },
-      getCSS: (url, id) => {
-        if (cssCache.has(url)) {
-          return cssCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const link = document.createElement('link')
-
-          link.rel = 'stylesheet'
-          link.href = url
-
-          if (id) {
-            link.id = id
-          }
-
-          link.onload = resolve
-          link.onerror = reject
-
-          document.head.appendChild(link)
-        })
-
-        cssCache.set(url, promise)
-
-        return promise
-      },
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-      const activateDarkMode = () => {
-        document.documentElement.dataset.theme = 'dark'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.dataset.theme = 'light'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#ffffff')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
+<meta property="og:site_name" content="林隙">
+<meta property="og:image" content="https://pixiv.re/110595990.jpg">
+<meta name="google-site-verification" content="xPPGDBmsB6lrA0CjgdkkWl0aVW38-ffad9pLicXVq2k">
+<meta name="color-scheme" content="light dark">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/title-sc-eab168830a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 西文字体配合 preload 用 optional：赶不上首次绘制就这一页用系统字体，不在读到一半时换字跳行。 -->
+<style>@font-face{font-family:"Geist";src:url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Geist Mono";src:url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF}@font-face{font-family:"Newsreader";src:url("/assets/fonts/newsreader-latin-500.woff2") format("woff2");font-weight:400 700;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Title SC";src:url("/assets/fonts/title-sc-eab168830a.woff2") format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="/assets/site.css?v=4752501d77">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.ico" sizes="32x32">
+<link rel="alternate" type="application/rss+xml" title="林隙" href="/rss.xml">
+<link rel="alternate" type="application/atom+xml" title="林隙" href="/atom.xml">
+<script src="/assets/app/post-RYMVRJ7Y.js" type="module"></script>
+</head>
+<body class="post" data-eco="gem" data-theme="day" data-updated="2026-06-20">
+<!-- 第一笔就画对明暗，夜里打开不闪白。规则和 src/client/sky-model.js 一致：6 点到 19 点是白天。 -->
+<script>(function(){var q=new URLSearchParams(location.search).get('hour'),s=null,h=q?+q%24:new Date().getHours();try{s=localStorage.getItem('linxi-sky')}catch(e){}document.body.dataset.theme=!q&&(s==='day'||s==='night')?s:h>=6&&h<19?'day':'night'})()</script>
+<a class="skip" href="#main">跳到正文</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2 13.5 13.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.500" y="5.500" width="7.750" height="7.750" rx="1.750"/><path d="M10.500 3.250A1.500 1.500 0 0 0 9 2.750H4.250a1.500 1.500 0 0 0-1.500 1.500V9a1.500 1.500 0 0 0 .5 1.100"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.500 8.500 3 3 6-7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.750" y="5" width="18.500" height="14" rx="3"/><path d="m3.500 7.500 8.500 6 8.500-6"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle class="solid" cx="6.250" cy="17.750" r="1.750"/></symbol>
+  <symbol id="i-github" class="solid" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-bilibili" class="solid" viewBox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></symbol>
+  <symbol id="i-zhihu" class="solid" viewBox="0 0 24 24"><path d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 20 20"><path d="M4.6 15.6C3.4 8.6 8 3.8 16.6 3.6c.4 8.3-4.2 13.2-12 12zM3.3 17.2C6.4 13 9 10.3 12.200 8"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 20 20"><path d="M5.800 15.200a3.300 3.300 0 0 1-.3-6.600 4.600 4.600 0 0 1 8.900-.7 3.700 3.700 0 0 1-.3 7.300z"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 20 20"><path d="M5.800 12.200a3.300 3.300 0 0 1-.3-6.600 4.600 4.600 0 0 1 8.900-.7 3.700 3.700 0 0 1-.3 7.300zM7 15l-.8 2.200M10.400 15l-.8 2.200M13.800 15l-.8 2.200"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="M10 16.500v-12M5 9.200l5-5 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4.500 6.500 10l5.500 5.500"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-go" viewBox="0 0 20 20"><path d="M3.500 10h12.500M11.500 5.500 16 10l-4.500 4.500"/></symbol>
+  <symbol id="i-hut" viewBox="0 0 20 20"><path fill="var(--glow-window,#ffc266)" stroke="none" d="M6.300 11h2.700v2.600H6.300z"/><path d="M2.400 9.600 10 3.400l7.600 6.200M4.300 8.300v8.100h11.400V8.300M11.300 16.400v-4.600h2.400v4.600"/></symbol>
+</svg>
+<header class="top">
+  <a class="brand back" href="/" aria-label="返回林隙首页"><svg aria-hidden="true"><use href="#i-back"/></svg><b>林隙</b><small>Sentixxx</small></a>
+  <nav aria-label="主导航"><a href="/">文章</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+  <div class="tools">
+    <button class="find" type="button" data-search aria-label="搜索文章"><svg aria-hidden="true"><use href="#i-search"/></svg><span>搜索文章</span><kbd>⌘K</kbd></button>
+    <div class="sky">
+      <div id="wx" role="group" aria-label="天气"><button type="button" data-wx="auto" aria-pressed="false" aria-label="自动" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-auto"/></svg></button><button type="button" data-wx="sun" aria-pressed="false" aria-label="晴" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-clear"/></svg></button><button type="button" data-wx="cloud" aria-pressed="false" aria-label="多云" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-cloud"/></svg></button><button type="button" data-wx="rain" aria-pressed="false" aria-label="细雨" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-rain"/></svg></button></div>
+      <p class="say" id="wx-say"></p>
+    </div>
     
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
+    <div class="sky">
+      <button class="icon" id="theme" type="button" data-flip aria-label="切到夜里" aria-describedby="sky-say"><svg class="sun" aria-hidden="true"><use href="#i-clear"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <p class="say" id="sky-say"><span></span><button id="follow" type="button" hidden>随时间</button></p>
+    </div>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<div class="hero">
+  <div class="poster" aria-hidden="true" style="--day:url(/assets/scene/poster-gem-day-b4f16f3a55.webp);--night:url(/assets/scene/poster-gem-night-072ef33c74.webp)"></div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="perch"><a class="habitat" href="/#gem" aria-label="这篇住在晶石：值得深读，回到林子里看"><svg class="mark" viewBox="0 0 26 20" aria-hidden="true"><path class="b" d="m13 1.500 5 4.500-1.500 12h-7L8 6z"/><path class="v" d="M8 6h10M13 1.500V18"/></svg><b>晶石</b><i>·</i>值得深读<svg class="go" aria-hidden="true"><use href="#i-go"/></svg></a></p>
+    <div class="title"><p class="meta"><a href="/categories/工程方法/">工程方法</a><time datetime="2026-05-13T10:53:00+08:00">2026-05-13</time><span>更新于 <time datetime="2026-05-30T02:59:15+08:00">2026-05-30</time></span><span>约 4 分钟</span></p><h1 data-size="m">聊聊我的 VibeCoding 环境配置记录</h1></div>
+  </div>
+</div>
+<div class="air" aria-hidden="true"><div class="drizzle"></div></div>
+<div class="sheet">
+  <div class="margin" aria-hidden="true"><svg viewBox="0 0 190 620" width="190" height="620" aria-hidden="true"><path d="M21.7 22.6l37.6 26.3l11.3 30.1"/><path d="M12 53l23.1 16.2l6.9 18.5"/><path d="M44 151.9l35.4 24.8l10.6 28.3"/><path d="M30.8 177.7l32.1 22.5l9.6 25.7"/><path d="M30.1 202.6l23.9 16.7l7.2 19.1"/><path d="M38.5 239.9l34.8 24.4l10.4 27.9"/><path d="M60.1 336.7l34 23.8l10.2 27.2"/><path d="M30.7 393.9l37.5 26.3l11.3 30"/><path d="M38 -4L21.7 22.6L12 53L12 92.6L44 151.9L30.8 177.7L30.1 202.6L38.5 239.9L71.2 300.9L60.1 336.7L30.7 393.9"/><path class="fl" pathLength="1" style="--i:0" d="M38 -4L21.7 22.6L12 53L12 92.6L44 151.9L30.8 177.7L30.1 202.6L38.5 239.9L71.2 300.9L60.1 336.7L30.7 393.9"/><path d="M103.1 62.2l-16.4 11.5l-4.9 13.1"/><path d="M122.2 112l-21 14.7l-6.3 16.8"/><path d="M120.3 161l-28 19.6l-8.4 22.4"/><path d="M165.9 422.1l-19.3 13.5l-5.8 15.5"/><path d="M178 475.7l-20.6 14.4l-6.2 16.5"/><path d="M178 549.2l-22.3 15.6l-6.7 17.8"/><path d="M178 588.7l-25.4 17.8l-7.6 20.3"/><path d="M95 -4L103.1 62.2L122.2 112L120.3 161L128.5 216.9L146.8 284.3L142.5 345.9L137.8 374.5L165.9 422.1L178 475.7L178 518.7L178 549.2L178 588.7"/><path class="fl am" pathLength="1" style="--i:1" d="M95 -4L103.1 62.2L122.2 112L120.3 161L128.5 216.9L146.8 284.3L142.5 345.9L137.8 374.5L165.9 422.1L178 475.7L178 518.7L178 549.2L178 588.7"/><path d="M146 80l-31.9 22.3l-9.6 25.5"/><path d="M141.4 119.9l-19.6 13.7l-5.9 15.7"/><path d="M162.4 151.6l-27.9 19.5l-8.4 22.3"/><path d="M178 208.5l-40.8 28.6l-12.2 32.6"/><path d="M178 398.1l-18.6 13l-5.6 14.9"/><path d="M178 511l-33.5 23.4l-10 26.8"/><path d="M152 -4L117.4 48.1L146 80L141.4 119.9L162.4 151.6L178 208.5L178 243.9L178 276.3L178 331L171 368.6L178 398.1L164.3 424.8L178 446.3L178 471.9L178 511"/><path class="fl" pathLength="1" style="--i:2" d="M152 -4L117.4 48.1L146 80L141.4 119.9L162.4 151.6L178 208.5L178 243.9L178 276.3L178 331L171 368.6L178 398.1L164.3 424.8L178 446.3L178 471.9L178 511"/></svg><svg viewBox="0 0 110 460" width="110" height="460" aria-hidden="true"><path d="M33.7 171.1l14.3 10l4.3 11.4"/><path d="M49.9 198.2l20.2 14.2l6.1 16.2"/><path d="M22 -4L12 59.1L12 117.7L33.7 171.1L49.9 198.2L29.5 254.6"/><path class="fl" pathLength="1" style="--i:0" d="M22 -4L12 59.1L12 117.7L33.7 171.1L49.9 198.2L29.5 254.6"/><path d="M72.7 15.1l-24.2 16.9l-7.2 19.3"/><path d="M98 193.6l-34.8 24.4l-10.4 27.9"/><path d="M88 -4L72.7 15.1L97.1 72.1L78.6 116.2L83.5 143L98 193.6L86.3 260.7"/><path class="fl am" pathLength="1" style="--i:1" d="M88 -4L72.7 15.1L97.1 72.1L78.6 116.2L83.5 143L98 193.6L86.3 260.7"/></svg></div>
+  <div class="wrap grid">
     
+    <article class="page">
       
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle = window.adsbygoogle || []).push({
-  google_ad_client: 'ca-pub-5685560564188912',
-  enable_page_level_ads: 'true'
-});</script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-NECWQZCES3"></script><script>window.dataLayer = window.dataLayer || []
-function gtag(){dataLayer.push(arguments)}
-gtag('js', new Date())
-gtag('config', 'G-NECWQZCES3')
-btf.addGlobalFn('pjaxComplete', () => {
-  gtag('config', 'G-NECWQZCES3', {'page_path': window.location.pathname})
-}, 'google_analytics')
-</script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: {"limitCount":500,"languages":{"author":"作者: Sentixxx","link":"链接: ","source":"来源: 墨池码窖 | Sentixxx's Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
-  lightbox: 'null',
-  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '聊聊我的 VibeCoding 环境配置记录',
-  isHighlightShrink: false,
-  isToc: true,
-  pageType: 'post'
-}</script><link rel="stylesheet" href="/css/callout_blocks.css"><!-- hexo injector head_end start --><style>.callout[data-callout="diary"] {
-  --callout-color: 46, 127, 104;
-  --callout-border-width: 1px;
-  --callout-border-opacity: 0.18;
-  position: relative;
-  margin: 1.25rem 0 1.5rem;
-  padding: 14px 16px 12px;
-  overflow: hidden;
-  border-color: rgba(var(--callout-color), 0.26);
-  border-left: 4px solid rgba(var(--callout-color), 0.7);
-  border-radius: 8px;
-  background:
-    radial-gradient(circle at 10% 0%, rgba(var(--callout-color), 0.13), transparent 32%),
-    radial-gradient(circle at 88% 18%, rgba(126, 164, 255, 0.11), transparent 30%),
-    linear-gradient(135deg, rgba(var(--callout-color), 0.06), rgba(var(--callout-color), 0.018)),
-    var(--background-primary, #fff);
-  background-size: 180% 180%, 170% 170%, 100% 100%, 100% 100%;
-  box-shadow: 0 10px 28px rgba(var(--callout-color), 0.08);
-  mix-blend-mode: normal;
-  animation: diary-callout-ambient 9s ease-in-out infinite alternate;
-}
-
-.callout[data-callout="diary"]::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(var(--callout-color), 0.76), rgba(126, 164, 255, 0.58), transparent);
-  background-size: 240% 100%;
-  animation: diary-callout-line 4.8s ease-in-out infinite;
-}
-
-.callout[data-callout="diary"]::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: linear-gradient(180deg, rgba(var(--callout-color), 0.18), rgba(var(--callout-color), 0.9), rgba(var(--callout-color), 0.18));
-  filter: blur(0.2px);
-  animation: diary-callout-pulse 3.4s ease-in-out infinite;
-}
-
-.callout[data-callout="diary"] .callout-icon,
-.callout[data-callout="diary"] .callout-title-icon {
-  display: none;
-}
-
-.callout[data-callout="diary"] .callout-title {
-  position: relative;
-  z-index: 1;
-  align-items: baseline;
-  gap: 0;
-  color: var(--text-normal, #242424);
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.callout[data-callout="diary"] .callout-title-inner {
-  font-weight: 700;
-}
-
-.callout[data-callout="diary"] .callout-content {
-  position: relative;
-  z-index: 1;
-  padding-top: 6px;
-}
-
-.callout[data-callout="diary"] .callout-content p {
-  margin: 0;
-  color: var(--text-muted, #666);
-  font-size: 0.86rem;
-  line-height: 1.9;
-}
-
-.callout[data-callout="diary"] code {
-  position: relative;
-  display: inline-block;
-  margin: 0 0.08rem;
-  padding: 0.1em 0.48em;
-  overflow: hidden;
-  border: 1px solid rgba(var(--callout-color), 0.18);
-  border-radius: 999px;
-  background:
-    linear-gradient(120deg, rgba(var(--callout-color), 0.06), rgba(var(--callout-color), 0.13), rgba(var(--callout-color), 0.06)),
-    rgba(var(--callout-color), 0.045);
-  background-size: 210% 100%;
-  color: var(--text-normal, #242424);
-  font-size: 0.84em;
-  font-variant-numeric: tabular-nums;
-  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
-  animation: diary-chip-flow 6s ease-in-out infinite;
-}
-
-.callout[data-callout="diary"] code:hover {
-  border-color: rgba(var(--callout-color), 0.42);
-  background-color: rgba(var(--callout-color), 0.1);
-  transform: translateY(-1px);
-}
-
-@keyframes diary-callout-ambient {
-  from {
-    background-position: 0% 0%, 100% 0%, 0 0, 0 0;
-  }
-  to {
-    background-position: 100% 80%, 0% 100%, 0 0, 0 0;
-  }
-}
-
-@keyframes diary-callout-line {
-  0% {
-    background-position: 240% 0;
-    opacity: 0.28;
-  }
-  45% {
-    opacity: 0.9;
-  }
-  100% {
-    background-position: -240% 0;
-    opacity: 0.28;
-  }
-}
-
-@keyframes diary-callout-pulse {
-  0%, 100% {
-    opacity: 0.38;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes diary-chip-flow {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .callout[data-callout="diary"],
-  .callout[data-callout="diary"]::before,
-  .callout[data-callout="diary"]::after,
-  .callout[data-callout="diary"] code {
-    animation: none;
-  }
-}
-</style><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="墨池码窖 | Sentixxx's Blog" type="application/atom+xml">
-</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/77d31ea0d9499bea27998a3dad6e6061.jpg&quot;" alt="avatar" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-320.webp 320w, https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-640.webp 400w" sizes="110px" decoding="async"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">28</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">98</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://img.sentixx.top/_optimized/v1/d65e7c942c0a48d53e430e1b-1920.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">墨池码窖 | Sentixxx's Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">聊聊我的 VibeCoding 环境配置记录</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">聊聊我的 VibeCoding 环境配置记录</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-05-13T02:53:00.000Z" title="发表于 2026-05-13 10:53:00">2026-05-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-05-29T18:59:15.000Z" title="更新于 2026-05-30 02:59:15">2026-05-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%B7%A5%E7%A8%8B%E6%96%B9%E6%B3%95/">工程方法</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><aside class="post-source-notice"><span>如果你在其他平台看到这篇文章，这可能不是最终版本。为了获得更好的阅读体验（包含最新的评论讨论和勘误），欢迎移步</span> <a href="https://blog.sentixx.top/posts/teyg1w/">原文</a></aside><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;距离本文上次更新已经&quot;,&quot;messageNext&quot;:&quot;天了, 文章内容可能已经过时，请注意甄别.&quot;,&quot;postUpdate&quot;:&quot;2026-05-30 02:59:15&quot;}" hidden=""></div><p>正如之前所提，我为适配 ClaudeCode 专门配置了一套沙盒体系。最近，我打算借此机会系统地梳理一下这套环境目前的搭建现状与进展。</p>
-<p>如果从一个完整的视角来看，这套体系其实应该分为沙盒、宿主机以及本地机器。</p>
-<h1 id="宿主机"><a class="markdownIt-Anchor" href="#宿主机"></a> 宿主机</h1>
-<p>我的宿主机是一台 MacOS 设备。也正是如此，其实不太需要过分担心最近 Linux 内核连发的那些 CVE 漏洞，因此直接选用 Docker 作为沙盒方案。</p>
-<p>在宿主机层面，主要做了两项核心配置：网络代理与目录挂载。</p>
-<h2 id="代理网络分流"><a class="markdownIt-Anchor" href="#代理网络分流"></a> 代理网络分流</h2>
-<p>为了更好地适配 Claude Code 的请求，我对网络进行了针对性的分流处理，具体策略如下：</p>
+      
+      <nav class="index" aria-label="章目"><p>章目</p><ol><li><a href="#宿主机">宿主机</a></li><li><a href="#代理网络分流">代理网络分流</a></li><li><a href="#目录挂载">目录挂载</a></li><li><a href="#沙盒">沙盒</a></li><li><a href="#本地机器">本地机器</a></li><li><a href="#打通跨端图片剪贴板">打通跨端图片剪贴板</a></li><li><a href="#修复-shiftenter-交互吞键问题">修复 Shift+Enter 交互吞键问题</a></li><li><a href="#穿透-ssh-的系统弹窗通知">穿透 SSH 的系统弹窗通知</a></li><li><a href="#附录">附录</a></li></ol></nav>
+      <div class="prose">
+<p>之前提过，我为了适配 ClaudeCode 专门配置了一套沙盒，这里记录一下这套环境目前的搭建情况。</p>
+<p>完整来看，它分为沙盒、宿主机以及本地机器三部分。</p>
+<h2 id="宿主机">宿主机<a class="anchor" href="#宿主机" aria-label="本节链接">#</a></h2>
+<p>我的宿主机是一台 MacOS 设备，所以不太需要过分担心最近 Linux 内核连发的那些 CVE 漏洞，直接选用了 Docker 作为沙盒方案。</p>
+<p>宿主机上主要做了两项配置：网络代理与目录挂载。</p>
+<h3 id="代理网络分流">代理网络分流<a class="anchor" href="#代理网络分流" aria-label="本节链接">#</a></h3>
+<p>为了适配 Claude Code 的请求，我对网络做了分流：</p>
 <ul>
-<li><strong>常规分流</strong>：根据预设规则，对常见域名进行基础分流。</li>
-<li><strong>定向代理</strong>：将 Anthropic 相关域名精准路由至固定节点，保证 API 连通性。</li>
-<li><strong>沙盒兜底</strong>：针对沙盒所在的 IP 网段设置特殊规则作为兜底，将其流量同样指向特定的节点。</li>
+<li>常规分流：根据预设规则，对常见域名做基础分流。</li>
+<li>定向代理：把 Anthropic 相关域名路由到固定节点，保证 API 连通性。</li>
+<li>沙盒兜底：给沙盒所在的 IP 网段单独设一条兜底规则，流量同样指向特定的节点。</li>
 </ul>
-<h2 id="目录挂载"><a class="markdownIt-Anchor" href="#目录挂载"></a> 目录挂载</h2>
-<p>起初，为了让沙盒重启后状态不丢失，我直接把整个 Home 目录挂载到了宿主机。但随之带来的问题就是：里面那一堆没用的缓存文件（比如 <code>.cache</code> 等）也会被全盘同步出来，看着非常臃肿。</p>
-<p>所以后面我调整了一下思路：不再把“持久化”简单理解成把整个 Home 目录原样搬出来，而是按语义拆成几类目录：</p>
+<h3 id="目录挂载">目录挂载<a class="anchor" href="#目录挂载" aria-label="本节链接">#</a></h3>
+<p>起初，为了让沙盒重启后状态不丢失，我直接把整个 Home 目录挂载到了宿主机。但这样一来，里面那一堆没用的缓存文件（比如 <code>.cache</code> 等）也会被全盘同步出来，看着非常臃肿。</p>
+<p>所以后面我调整了一下思路，不再把整个 Home 目录原样搬出来，而是按语义拆成几类目录：</p>
 <ul>
 <li><code>/workspace</code>：对应项目工作区，用来放日常开发的 Repo。</li>
 <li><code>/home</code>：对应用户 Home，主要保存工具配置、认证状态、会话数据等。</li>
 <li><code>/state</code>：保存更偏“运行状态”的内容，比如 Shell 扩展、环境变量、XDG data/state、history。</li>
 <li><code>/tool-bin</code>：专门保存可执行工具，并进一步区分 Host 管理的 <code>managed</code> 和 Agent 自行安装的 <code>user</code>。</li>
 </ul>
-<p>这样做的好处是边界会清楚很多。配置和登录态得以保留，但像 <code>.claude/cache</code>、<code>.codex/.tmp</code> 这类高频变化、随时可重建的内容，就不会落到宿主机上污染环境了。</p>
+<p>这样边界会清楚很多：配置和登录态能保留下来，像 <code>.claude/cache</code>、<code>.codex/.tmp</code> 这类高频变化、随时可重建的内容就不会落到宿主机上污染环境了。</p>
 <blockquote>
 <p>这个项目还支持一种“自举模式”，即把沙盒项目本身挂进容器里的 <code>/self</code>。这样 Agent 可以在沙盒内直接修改构建沙盒自己的代码（比如 <code>Dockerfile</code>、<code>compose.yaml</code> 等）。为了避免自举变成自我提权，<code>/self</code> 下的一些核心配置文件会被刻意遮住，防止 Agent 乱改导致安全问题。</p>
 </blockquote>
-<h2 id="沙盒"><a class="markdownIt-Anchor" href="#沙盒"></a> 沙盒</h2>
-<p><img src="https://img.sentixx.top/pic/20260513120916741.png" alt="" loading="lazy"></p>
-<p>沙盒本身并不是一个单独的容器，而是一组容器协作完成的环境。主要包括四个容器：</p>
+<h3 id="沙盒">沙盒<a class="anchor" href="#沙盒" aria-label="本节链接">#</a></h3>
+<figure><a class="zoom" href="https://img.sentixx.top/pic/20260513120916741.png" target="_blank" rel="noopener noreferrer"><img src="https://img.sentixx.top/pic/20260513120916741.png" alt="" loading="lazy" decoding="async"></a></figure>
+<p>沙盒是一组容器协作完成的环境，主要包括四个容器：</p>
 <ul>
-<li><strong>sandbox</strong>：Agent 真正运行的地方。它默认使用<strong>只读根文件系统</strong>，关闭 Passwordless Sudo，启用 <code>no-new-privileges</code>，并 Drop 掉多余的容器能力。真正允许写入的地方，只有上面提到的几个挂载目录和 tmpfs。</li>
+<li><strong>sandbox</strong>：Agent 实际运行的地方。它默认使用只读根文件系统，关闭 Passwordless Sudo，启用 <code>no-new-privileges</code>，并 Drop 掉多余的容器能力。允许写入的地方只有上面提到的几个挂载目录和 tmpfs。</li>
 <li><strong>proxy</strong>：负责网络与认证网关。<code>sandbox</code> 并不直接接外网，而是共享 <code>proxy</code> 的网络命名空间。我们在 <code>proxy</code> 里用 iptables 把 80/443 流量透明重定向到 Squid 出网。这样就可以配置黑名单，比如拦截 GitHub API 直连，迫使 Agent 乖乖走 MCP 接口。此外，<code>proxy</code> 还负责持有 SSH 私钥并启动 <code>ssh-agent</code>，为沙盒内的 Git 提供 SSH 认证 Relay。</li>
-<li><strong>mcp-gateway</strong>：负责承载更高权限的外部能力。比如 GitHub PAT 绝对不会注入到 <code>sandbox</code>，而是只给 <code>mcp-gateway</code>。沙盒内需要查代码时，必须通过 <code>http://mcp-gateway:8080/servers/github/mcp</code> 去调用。</li>
+<li><strong>mcp-gateway</strong>：负责需要更高权限的外部能力。比如 GitHub PAT 绝对不会注入到 <code>sandbox</code>，只给 <code>mcp-gateway</code>。沙盒内需要查代码时，必须通过 <code>http://mcp-gateway:8080/servers/github/mcp</code> 去调用。</li>
 <li><strong>autoheal</strong>：辅助容器，用来自动重启状态异常的组件。</li>
 </ul>
 <blockquote>
-<p>预想与妥协：目前的 SSH 转发方案其实还存在一定的缺陷——SSH Key 本身权限过大，可以访问所有的仓库。更合理（也更麻烦）的方式，应该是使用 Machine User 的 Key 或者为每个项目单独配置 Deploy Key。</p>
+<p>预想与妥协：目前的 SSH 转发方案还存在一定的缺陷，SSH Key 本身权限过大，可以访问所有的仓库。更合理（也更麻烦）的方式应该是使用 Machine User 的 Key 或者为每个项目单独配置 Deploy Key。</p>
 </blockquote>
-<h1 id="本地机器"><a class="markdownIt-Anchor" href="#本地机器"></a> 本地机器</h1>
-<p>我的日常本地机器是 Windows，通过 SSH 连到 Mac 宿主，再去控制跑在里面的 Docker 沙盒。这漫长的链路带来了不少奇葩的体验问题。</p>
-<p>这里我选用了老牌的 <a target="_blank" rel="noopener" href="https://wezterm.org/">WezTerm</a> 作为终端，主要是因为它配置极度灵活，遇到不爽的地方直接写 Lua 脚本糊上去就完事了。</p>
-<h2 id="打通跨端图片剪贴板"><a class="markdownIt-Anchor" href="#打通跨端图片剪贴板"></a> 打通跨端图片剪贴板</h2>
-<p>发现用 Codex 时没法直接贴图？这其实是因为 Windows 的剪贴板无法穿透 SSH 直接送到 Docker 里的 X11 剪贴板。</p>
-<p>既然直接贴不行，那就把链路拆解：<strong>Windows 读取剪贴板 -&gt; 转 PNG -&gt; SCP 传到 Mac -&gt; 启动 Xvfb 模拟 X11 -&gt; 注入 Codex 容器</strong>。</p>
+<h2 id="本地机器">本地机器<a class="anchor" href="#本地机器" aria-label="本节链接">#</a></h2>
+<p>我的日常本地机器是 Windows，通过 SSH 连到 Mac 宿主，再去控制跑在里面的 Docker 沙盒。链路长了，就有不少奇葩的体验问题。</p>
+<p>这里我选用了老牌的 <a href="https://wezterm.org/" target="_blank" rel="noopener noreferrer">WezTerm</a> 作为终端，主要是因为它配置非常灵活，遇到不爽的地方直接写 Lua 脚本糊上去就完事了。</p>
+<h3 id="打通跨端图片剪贴板">打通跨端图片剪贴板<a class="anchor" href="#打通跨端图片剪贴板" aria-label="本节链接">#</a></h3>
+<p>用 Codex 时没法直接贴图，这是因为 Windows 的剪贴板无法穿透 SSH 直接送到 Docker 里的 X11 剪贴板。</p>
+<p>既然直接贴不行，那就把链路拆开：Windows 读取剪贴板 -&gt; 转 PNG -&gt; SCP 传到 Mac -&gt; 启动 Xvfb 模拟 X11 -&gt; 注入 Codex 容器。</p>
 <p>首先，在 Windows 端的 WezTerm 绑定 <code>F10</code>，调用 PowerShell 脚本抓取图片并传输：</p>
-<figure class="highlight lua"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment">-- config/bindings.lua</span></span><br><span class="line"><span class="built_in">table</span>.<span class="built_in">insert</span>(keys, {</span><br><span class="line">   key = <span class="string">'F10'</span>,</span><br><span class="line">   mods = <span class="string">'NONE'</span>,</span><br><span class="line">   action = wezterm.action_callback(<span class="function"><span class="keyword">function</span><span class="params">(window, _pane)</span></span></span><br><span class="line">      <span class="keyword">local</span> ok, <span class="built_in">stdout</span>, <span class="built_in">stderr</span> = wezterm.run_child_process({</span><br><span class="line">         <span class="string">'powershell.exe'</span>, <span class="string">'-NoProfile'</span>, <span class="string">'-ExecutionPolicy'</span>, <span class="string">'Bypass'</span>, <span class="string">'-Sta'</span>,</span><br><span class="line">         <span class="string">'-File'</span>, wezterm.config_dir .. <span class="string">'/scripts/sync-image-clipboard-to-mac.ps1'</span>,</span><br><span class="line">         <span class="string">'-HostAlias'</span>, <span class="string">'Mac'</span>,</span><br><span class="line">      })</span><br><span class="line">      <span class="keyword">local</span> message = trim(ok <span class="keyword">and</span> <span class="built_in">stdout</span> <span class="keyword">or</span> <span class="built_in">stderr</span>)</span><br><span class="line">      <span class="keyword">if</span> message == <span class="string">''</span> <span class="keyword">then</span></span><br><span class="line">         message = ok <span class="keyword">and</span> <span class="string">'Sent Windows clipboard image to X11 clipboard.'</span> <span class="keyword">or</span> <span class="string">'Failed to send Windows clipboard image.'</span></span><br><span class="line">      <span class="keyword">end</span></span><br><span class="line">      window:toast_notification(<span class="string">'Clipboard image'</span>, message, <span class="literal">nil</span>, <span class="number">4000</span>)</span><br><span class="line">   <span class="keyword">end</span>),</span><br><span class="line">})</span><br></pre></td></tr></tbody></table></figure>
+<div class="code" data-use="plain"><div class="code-bar"><span>Lua</span><button type="button" class="code-nums" aria-pressed="false">行号</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div><pre tabindex="0"><code><span class="ln"><span class="hljs-comment">-- config/bindings.lua</span>
+</span><span class="ln"><span class="hljs-built_in">table</span>.<span class="hljs-built_in">insert</span>(keys, {
+</span><span class="ln">   key = <span class="hljs-string">&#x27;F10&#x27;</span>,
+</span><span class="ln">   mods = <span class="hljs-string">&#x27;NONE&#x27;</span>,
+</span><span class="ln">   action = wezterm.action_callback(<span class="hljs-function"><span class="hljs-keyword">function</span><span class="hljs-params">(window, _pane)</span></span>
+</span><span class="ln">      <span class="hljs-keyword">local</span> ok, <span class="hljs-built_in">stdout</span>, <span class="hljs-built_in">stderr</span> = wezterm.run_child_process({
+</span><span class="ln">         <span class="hljs-string">&#x27;powershell.exe&#x27;</span>, <span class="hljs-string">&#x27;-NoProfile&#x27;</span>, <span class="hljs-string">&#x27;-ExecutionPolicy&#x27;</span>, <span class="hljs-string">&#x27;Bypass&#x27;</span>, <span class="hljs-string">&#x27;-Sta&#x27;</span>,
+</span><span class="ln">         <span class="hljs-string">&#x27;-File&#x27;</span>, wezterm.config_dir .. <span class="hljs-string">&#x27;/scripts/sync-image-clipboard-to-mac.ps1&#x27;</span>,
+</span><span class="ln">         <span class="hljs-string">&#x27;-HostAlias&#x27;</span>, <span class="hljs-string">&#x27;Mac&#x27;</span>,
+</span><span class="ln">      })
+</span><span class="ln">      <span class="hljs-keyword">local</span> message = trim(ok <span class="hljs-keyword">and</span> <span class="hljs-built_in">stdout</span> <span class="hljs-keyword">or</span> <span class="hljs-built_in">stderr</span>)
+</span><span class="ln">      <span class="hljs-keyword">if</span> message == <span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-keyword">then</span>
+</span><span class="ln">         message = ok <span class="hljs-keyword">and</span> <span class="hljs-string">&#x27;Sent Windows clipboard image to X11 clipboard.&#x27;</span> <span class="hljs-keyword">or</span> <span class="hljs-string">&#x27;Failed to send Windows clipboard image.&#x27;</span>
+</span><span class="ln">      <span class="hljs-keyword">end</span>
+</span><span class="ln">      window:toast_notification(<span class="hljs-string">&#x27;Clipboard image&#x27;</span>, message, <span class="hljs-literal">nil</span>, <span class="hljs-number">4000</span>)
+</span><span class="ln">   <span class="hljs-keyword">end</span>),
+</span><span class="ln">})
+</span></code></pre></div>
 <p>传输脚本负责把图抠出来存成 PNG，再塞到远端的 State 目录：</p>
-<figure class="highlight powershell"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment"># scripts/sync-image-clipboard-to-mac.ps1</span></span><br><span class="line"><span class="keyword">if</span> (<span class="operator">-not</span> [<span class="type">System.Windows.Forms.Clipboard</span>]::ContainsImage()) {</span><br><span class="line">   <span class="keyword">throw</span> <span class="string">'Windows clipboard does not contain an image.'</span></span><br><span class="line">}</span><br><span class="line"><span class="variable">$image</span> = [<span class="type">System.Windows.Forms.Clipboard</span>]::GetImage()</span><br><span class="line"><span class="variable">$image</span>.Save(<span class="variable">$localPath</span>, [<span class="type">System.Drawing.Imaging.ImageFormat</span>]::Png)</span><br><span class="line"><span class="variable">$stateTarget</span> = (<span class="string">'{0}:{1}'</span> <span class="operator">-f</span> <span class="variable">$HostAlias</span>, <span class="variable">$statePath</span>)</span><br><span class="line"><span class="built_in">Invoke-NativeCommand</span> <span class="literal">-FilePath</span> <span class="string">'scp'</span> <span class="literal">-Arguments</span> <span class="selector-tag">@</span>(<span class="variable">$localPath</span>, <span class="variable">$stateTarget</span>)</span><br></pre></td></tr></tbody></table></figure>
+<div class="code" data-use="cmd"><div class="code-bar"><span>PowerShell</span><em>命令</em><button type="button" class="code-nums" aria-pressed="false">行号</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div><pre tabindex="0"><code><span class="ln"><span class="hljs-comment"># scripts/sync-image-clipboard-to-mac.ps1</span>
+</span><span class="ln"><span class="hljs-keyword">if</span> (<span class="hljs-operator">-not</span> [<span class="hljs-type">System.Windows.Forms.Clipboard</span>]::ContainsImage()) {
+</span><span class="ln">   <span class="hljs-keyword">throw</span> <span class="hljs-string">&#x27;Windows clipboard does not contain an image.&#x27;</span>
+</span><span class="ln">}
+</span><span class="ln"><span class="hljs-variable">$image</span> = [<span class="hljs-type">System.Windows.Forms.Clipboard</span>]::GetImage()
+</span><span class="ln"><span class="hljs-variable">$image</span>.Save(<span class="hljs-variable">$localPath</span>, [<span class="hljs-type">System.Drawing.Imaging.ImageFormat</span>]::Png)
+</span><span class="ln"><span class="hljs-variable">$stateTarget</span> = (<span class="hljs-string">&#x27;{0}:{1}&#x27;</span> <span class="hljs-operator">-f</span> <span class="hljs-variable">$HostAlias</span>, <span class="hljs-variable">$statePath</span>)
+</span><span class="ln"><span class="hljs-built_in">Invoke-NativeCommand</span> <span class="hljs-literal">-FilePath</span> <span class="hljs-string">&#x27;scp&#x27;</span> <span class="hljs-literal">-Arguments</span> <span class="hljs-selector-tag">@</span>(<span class="hljs-variable">$localPath</span>, <span class="hljs-variable">$stateTarget</span>)
+</span></code></pre></div>
 <p>接着，在远端启动一个 Xvfb 容器模拟显示器，并将 <code>DISPLAY</code> 环境变量（如 <code>127.0.0.1:99</code>）注入目标沙盒。最后在容器内用 Python 脚本接管 X11 剪贴板：</p>
-<figure class="highlight python"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment"># scripts/x11-image-clipboard.py</span></span><br><span class="line"><span class="keyword">if</span> target <span class="keyword">in</span> (<span class="variable language_">self</span>.atoms[<span class="string">"image/png"</span>], <span class="variable language_">self</span>.atoms[<span class="string">"PNG"</span>]):</span><br><span class="line">    <span class="variable language_">self</span>._change_property(requestor, prop, target, <span class="number">8</span>, <span class="variable language_">self</span>.png)</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">True</span></span><br></pre></td></tr></tbody></table></figure>
-<h2 id="修复-shiftenter-交互吞键问题"><a class="markdownIt-Anchor" href="#修复-shiftenter-交互吞键问题"></a> 修复 Shift+Enter 交互吞键问题</h2>
+<div class="code" data-use="plain"><div class="code-bar"><span>Python</span><button type="button" class="code-nums" aria-pressed="false">行号</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div><pre tabindex="0"><code><span class="ln"><span class="hljs-comment"># scripts/x11-image-clipboard.py</span>
+</span><span class="ln"><span class="hljs-keyword">if</span> target <span class="hljs-keyword">in</span> (<span class="hljs-variable language_">self</span>.<span class="hljs-property">atom</span>s[<span class="hljs-string">&quot;image/png&quot;</span>], <span class="hljs-variable language_">self</span>.<span class="hljs-property">atom</span>s[<span class="hljs-string">&quot;PNG&quot;</span>]):
+</span><span class="ln">    <span class="hljs-variable language_">self</span>.<span class="hljs-title function_ invoke__">_change_property</span>(requestor, prop, target, <span class="hljs-number">8</span>, <span class="hljs-variable language_">self</span>.<span class="hljs-property">png</span>)
+</span><span class="ln">    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+</span></code></pre></div>
+<h3 id="修复-shiftenter-交互吞键问题">修复 Shift+Enter 交互吞键问题<a class="anchor" href="#修复-shiftenter-交互吞键问题" aria-label="本节链接">#</a></h3>
 <p>在使用交互式工具时，<code>Shift+Enter</code> 经常被终端链路吞掉，导致本想换行却直接发送了未完成的指令。</p>
 <p>本地 WezTerm 把按键映射为专门的 ANSI 转义序列（<code>CSI u</code>），远端 Claude Code 再把这个序列识别为换行。</p>
 <p>本地端绑定专属模式：</p>
-<figure class="highlight lua"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment">-- config/bindings.lua</span></span><br><span class="line">{</span><br><span class="line">   key = <span class="string">'F9'</span>,</span><br><span class="line">   mods = <span class="string">'NONE'</span>,</span><br><span class="line">   action = act.ActivateKeyTable({ name = <span class="string">'agent'</span>, one_shot = <span class="literal">false</span> }),</span><br><span class="line">}</span><br><span class="line"><span class="comment">-- ... 在 claude_code table 中 ...</span></span><br><span class="line">{ key = <span class="string">'Enter'</span>, mods = <span class="string">'SHIFT'</span>, action = act.SendString <span class="string">'\u{1b}[13;2u'</span> },</span><br></pre></td></tr></tbody></table></figure>
+<div class="code" data-use="plain"><div class="code-bar"><span>Lua</span><button type="button" class="code-nums" aria-pressed="false">行号</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div><pre tabindex="0"><code><span class="ln"><span class="hljs-comment">-- config/bindings.lua</span>
+</span><span class="ln">{
+</span><span class="ln">   key = <span class="hljs-string">&#x27;F9&#x27;</span>,
+</span><span class="ln">   mods = <span class="hljs-string">&#x27;NONE&#x27;</span>,
+</span><span class="ln">   action = act.ActivateKeyTable({ name = <span class="hljs-string">&#x27;agent&#x27;</span>, one_shot = <span class="hljs-literal">false</span> }),
+</span><span class="ln">}
+</span><span class="ln"><span class="hljs-comment">-- ... 在 claude_code table 中 ...</span>
+</span><span class="ln">{ key = <span class="hljs-string">&#x27;Enter&#x27;</span>, mods = <span class="hljs-string">&#x27;SHIFT&#x27;</span>, action = act.SendString <span class="hljs-string">&#x27;\u{1b}[13;2u&#x27;</span> },
+</span></code></pre></div>
 <p>远端配置 Claude 识别该行为：</p>
-<figure class="highlight json"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment">// ~/mnt/agent-sandbox/runtime/home/.claude/keybindings.json</span></span><br><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"bindings"</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">{</span></span><br><span class="line">      <span class="attr">"context"</span><span class="punctuation">:</span> <span class="string">"Chat"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"bindings"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">        <span class="attr">"shift+enter"</span><span class="punctuation">:</span> <span class="string">"chat:newline"</span></span><br><span class="line">      <span class="punctuation">}</span></span><br><span class="line">    <span class="punctuation">}</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<h2 id="穿透-ssh-的系统弹窗通知"><a class="markdownIt-Anchor" href="#穿透-ssh-的系统弹窗通知"></a> 穿透 SSH 的系统弹窗通知</h2>
+<div class="code" data-use="conf"><div class="code-bar"><span>JSON</span><em>配置</em><button type="button" class="code-nums" aria-pressed="false">行号</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div><pre tabindex="0"><code><span class="ln"><span class="hljs-comment">// ~/mnt/agent-sandbox/runtime/home/.claude/keybindings.json</span>
+</span><span class="ln"><span class="hljs-punctuation">{</span>
+</span><span class="ln">  <span class="hljs-attr">&quot;bindings&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+</span><span class="ln">    <span class="hljs-punctuation">{</span>
+</span><span class="ln">      <span class="hljs-attr">&quot;context&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Chat&quot;</span><span class="hljs-punctuation">,</span>
+</span><span class="ln">      <span class="hljs-attr">&quot;bindings&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+</span><span class="ln">        <span class="hljs-attr">&quot;shift+enter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;chat:newline&quot;</span>
+</span><span class="ln">      <span class="hljs-punctuation">}</span>
+</span><span class="ln">    <span class="hljs-punctuation">}</span>
+</span><span class="ln">  <span class="hljs-punctuation">]</span>
+</span><span class="ln"><span class="hljs-punctuation">}</span>
+</span></code></pre></div>
+<h3 id="穿透-ssh-的系统弹窗通知">穿透 SSH 的系统弹窗通知<a class="anchor" href="#穿透-ssh-的系统弹窗通知" aria-label="本节链接">#</a></h3>
 <p>我们在本地跑 Codex 的时候，如果出现一些 Approval Request，是会出现一个系统弹窗提醒告知我们的，但是在远程环境，这套机制失效了。</p>
 <p>为此，我们利用 Claude Code 提供的 Hooks 机制，让它在状态变更时主动呼叫外部脚本，通过 OSC序列把状态穿透 SSH 发回给本地 WezTerm。</p>
 <p>配置 Hook 触发：</p>
-<figure class="highlight json"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment">// ~/mnt/agent-sandbox/runtime/home/.claude/settings.json</span></span><br><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"hooks"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">    <span class="attr">"UserPromptSubmit"</span><span class="punctuation">:</span> <span class="punctuation">[</span> <span class="punctuation">{</span> <span class="attr">"hooks"</span><span class="punctuation">:</span> <span class="punctuation">[</span> <span class="punctuation">{</span> <span class="attr">"type"</span><span class="punctuation">:</span> <span class="string">"command"</span><span class="punctuation">,</span> <span class="attr">"command"</span><span class="punctuation">:</span> <span class="string">"sh /home/node/.claude/hooks/wezterm-hook.sh prompt-submit"</span> <span class="punctuation">}</span> <span class="punctuation">]</span> <span class="punctuation">}</span> <span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">"Stop"</span><span class="punctuation">:</span> <span class="punctuation">[</span> <span class="punctuation">{</span> <span class="attr">"hooks"</span><span class="punctuation">:</span> <span class="punctuation">[</span> <span class="punctuation">{</span> <span class="attr">"type"</span><span class="punctuation">:</span> <span class="string">"command"</span><span class="punctuation">,</span> <span class="attr">"command"</span><span class="punctuation">:</span> <span class="string">"sh /home/node/.claude/hooks/wezterm-hook.sh stop"</span> <span class="punctuation">}</span> <span class="punctuation">]</span> <span class="punctuation">}</span> <span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">"Notification"</span><span class="punctuation">:</span> <span class="punctuation">[</span> <span class="punctuation">{</span> <span class="attr">"hooks"</span><span class="punctuation">:</span> <span class="punctuation">[</span> <span class="punctuation">{</span> <span class="attr">"type"</span><span class="punctuation">:</span> <span class="string">"command"</span><span class="punctuation">,</span> <span class="attr">"command"</span><span class="punctuation">:</span> <span class="string">"sh /home/node/.claude/hooks/wezterm-hook.sh notification"</span> <span class="punctuation">}</span> <span class="punctuation">]</span> <span class="punctuation">}</span> <span class="punctuation">]</span></span><br><span class="line">  <span class="punctuation">}</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
+<div class="code" data-use="conf"><div class="code-bar"><span>JSON</span><em>配置</em><button type="button" class="code-nums" aria-pressed="false">行号</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div><pre tabindex="0"><code><span class="ln"><span class="hljs-comment">// ~/mnt/agent-sandbox/runtime/home/.claude/settings.json</span>
+</span><span class="ln"><span class="hljs-punctuation">{</span>
+</span><span class="ln">  <span class="hljs-attr">&quot;hooks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+</span><span class="ln">    <span class="hljs-attr">&quot;UserPromptSubmit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;hooks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;command&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sh /home/node/.claude/hooks/wezterm-hook.sh prompt-submit&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+</span><span class="ln">    <span class="hljs-attr">&quot;Stop&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;hooks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;command&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sh /home/node/.claude/hooks/wezterm-hook.sh stop&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+</span><span class="ln">    <span class="hljs-attr">&quot;Notification&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;hooks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;command&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sh /home/node/.claude/hooks/wezterm-hook.sh notification&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span>
+</span><span class="ln">  <span class="hljs-punctuation">}</span>
+</span><span class="ln"><span class="hljs-punctuation">}</span>
+</span></code></pre></div>
 <p>写个看门狗脚本，超过十分钟没动静就发 Terminal Bell 并弹窗：</p>
-<figure class="highlight sh"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment"># ~/mnt/agent-sandbox/runtime/home/.claude/hooks/wezterm-watchdog.sh</span></span><br><span class="line"><span class="keyword">if</span> [ <span class="string">"<span class="variable">$elapsed</span>"</span> -ge 600 ] &amp;&amp; [ ! -f <span class="string">"<span class="variable">$toasted_file</span>"</span> ]; <span class="keyword">then</span></span><br><span class="line">	osc_progress 2 0</span><br><span class="line">	osc_toast <span class="string">"Claude 还在跑 10m+"</span></span><br><span class="line">	osc_bell</span><br><span class="line">	<span class="built_in">touch</span> <span class="string">"<span class="variable">$toasted_file</span>"</span> <span class="string">"<span class="variable">$escalated_file</span>"</span></span><br><span class="line"><span class="keyword">elif</span> [ <span class="string">"<span class="variable">$elapsed</span>"</span> -ge 180 ] &amp;&amp; [ ! -f <span class="string">"<span class="variable">$escalated_file</span>"</span> ]; <span class="keyword">then</span></span><br><span class="line">	osc_progress 4 0</span><br><span class="line">	<span class="built_in">touch</span> <span class="string">"<span class="variable">$escalated_file</span>"</span></span><br><span class="line"><span class="keyword">fi</span></span><br></pre></td></tr></tbody></table></figure>
-<h2 id="附录"><a class="markdownIt-Anchor" href="#附录"></a> 附录</h2>
-<p>项目地址：<a target="_blank" rel="noopener" href="https://github.com/moesin-lab/agent-sandbox">https://github.com/moesin-lab/agent-sandbox</a></p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.sentixx.top/">Sentixxx</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.sentixx.top/posts/teyg1w/">https://blog.sentixx.top/posts/teyg1w/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.sentixx.top" target="_blank">墨池码窖 | Sentixxx's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Agent/">Agent</a><a class="post-meta__tags" href="/tags/VibeCoding/">VibeCoding</a><a class="post-meta__tags" href="/tags/%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/">开发环境</a><a class="post-meta__tags" href="/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">工具链</a></div><div class="post-share"><div class="social-share" data-image="https://img.sentixx.top/pic/20260513120916741.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer=""></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/posts/tfmxb7/" title="小小回顾一下过去的大学四年" aria-label="上一篇: 小小回顾一下过去的大学四年"><img class="cover" src="https://img.sentixx.top/_optimized/v1/0f5465a9dc67e07a36e12b2d-640.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/pic/2e60dc1e42f108822e2740640c7693b1_720.jpg&quot;" alt="cover of previous post" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/0f5465a9dc67e07a36e12b2d-320.webp 320w, https://img.sentixx.top/_optimized/v1/0f5465a9dc67e07a36e12b2d-640.webp 640w, https://img.sentixx.top/_optimized/v1/0f5465a9dc67e07a36e12b2d-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 420px" decoding="async"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">小小回顾一下过去的大学四年</div></div><div class="info-2"><div class="info-item-1"> 写在前面 今天刚刚搞定毕业论文的全部材料，又安顿好租房的琐事，站在大学与社会的交界线上，我终于有时间坐下来，给自己的这四年写下一篇阶段性的总结。习惯了在网络上用碎片化的文字跟人交流，猛地要写长文，思路难免有些跳跃。我其实在写作时总是会纠结，一方面来说，自己碎片化的行文总会有些难以阅读，另一方...</div></div></div></a><a class="pagination-related" href="/posts/teb7x0/" title="20260430215324" aria-label="下一篇: 20260430215324"><img class="cover" src="https://img.sentixx.top/_optimized/v1/18ed4ad561ba7077f895779d-640.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://pixiv.re/98229452.jpg&quot;" alt="cover of next post" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/18ed4ad561ba7077f895779d-320.webp 320w, https://img.sentixx.top/_optimized/v1/18ed4ad561ba7077f895779d-640.webp 640w, https://img.sentixx.top/_optimized/v1/18ed4ad561ba7077f895779d-1280.webp 1280w, https://img.sentixx.top/_optimized/v1/18ed4ad561ba7077f895779d-1920.webp 1600w" sizes="(max-width: 768px) 100vw, 420px" decoding="async"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">20260430215324</div></div><div class="info-2"><div class="info-item-1">当 token 用完了，就会停下来想学点什么了，有一种强制戒网瘾的美  今天来品鉴一下 typst  typst 的编辑支持好像有点烂啊，用着不如 markdown 舒服 </div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/tgqkz7/" title="AI 时代，什么样的软件还能留下用户？"><img class="cover" src="https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-640.webp" alt="cover" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-320.webp 320w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-640.webp 640w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-1280.webp 1280w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 420px" decoding="async" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/65278b91365ae2d07ba765b8428e88dd.png&quot;"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-16</div><div class="info-item-2">AI 时代，什么样的软件还能留下用户？</div></div><div class="info-2"><div class="info-item-1">从开源壁纸软件和 AI 辅助项目的观察出发，讨论当软件越来越容易被复刻时，独立软件还能靠什么让用户继续留下来。</div></div></div></a><a class="pagination-related" href="/posts/tdfbcc/" title="代码里没写下来的那条规矩：AI 时代被放大的老 bug"><img class="cover" src="https://img.sentixx.top/_optimized/v1/519e80fa065016a46c17a10e-640.webp" alt="cover" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/519e80fa065016a46c17a10e-320.webp 320w, https://img.sentixx.top/_optimized/v1/519e80fa065016a46c17a10e-640.webp 640w, https://img.sentixx.top/_optimized/v1/519e80fa065016a46c17a10e-1280.webp 700w" sizes="(max-width: 768px) 100vw, 420px" decoding="async" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://pixiv.re/59502083.jpg&quot;"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-13</div><div class="info-item-2">代码里没写下来的那条规矩：AI 时代被放大的老 bug</div></div><div class="info-2"><div class="info-item-1"> 本文部分内容采用 AI 辅助生成，核心素材与推演逻辑均提炼自排查该 Bug 时的真实 Session 对话文本。 越读越烂，返工一下 —— 2026.4.20   一个矛盾的回复 事情的起因源于 cc-connect 的一个 bug：同一分钟内，Telegram 群收到两条互相矛盾的回复  ...</div></div></div></a><a class="pagination-related" href="/posts/te413j/" title="血泪教训：Agent 提 PR 太快把号干封了，聊聊我的 MCP + 沙盒防封折腾记录"><img class="cover" src="https://img.sentixx.top/_optimized/v1/509cde0180df1cfe020168b0-640.webp" alt="cover" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/509cde0180df1cfe020168b0-320.webp 320w, https://img.sentixx.top/_optimized/v1/509cde0180df1cfe020168b0-640.webp 640w, https://img.sentixx.top/_optimized/v1/509cde0180df1cfe020168b0-1280.webp 909w" sizes="(max-width: 768px) 100vw, 420px" decoding="async" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://pixiv.re/85158661.jpg&quot;"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-27</div><div class="info-item-2">血泪教训：Agent 提 PR 太快把号干封了，聊聊我的 MCP + 沙盒防封折腾记录</div></div><div class="info-2"><div class="info-item-1">记录为了防止 AI Agent 滥用 GitHub API 导致封号，通过 VS Code 凭证注入与 MCP 网络沙盒结合，彻底剥离容器内 PAT 的折腾过程。</div></div></div></a><a class="pagination-related" href="/posts/tdygvm/" title="20260424003810"><img class="cover" src="https://img.sentixx.top/_optimized/v1/a4fe46237f6e5a3e51c5e399-640.webp" alt="cover" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/a4fe46237f6e5a3e51c5e399-320.webp 320w, https://img.sentixx.top/_optimized/v1/a4fe46237f6e5a3e51c5e399-640.webp 640w, https://img.sentixx.top/_optimized/v1/a4fe46237f6e5a3e51c5e399-1280.webp 1233w" sizes="(max-width: 768px) 100vw, 420px" decoding="async" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/pic/20260424022518812.png&quot;"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-24</div><div class="info-item-2">20260424003810</div></div><div class="info-2"><div class="info-item-1">最近发现一个 agent 抽鞭子技巧，不停追问他有没有更好的方案，就把更好的端上来了  我去，还能自动追踪 PR，又是小惊喜   又琢磨了一个小技巧：使用 /btw ，提示词 “评估一下现在的上下文质量”，就可以有一个稍微明确一点的质量感知。  AskUserQuestion 这个东西做的确实...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/77d31ea0d9499bea27998a3dad6e6061.jpg&quot;" alt="avatar" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-320.webp 320w, https://img.sentixx.top/_optimized/v1/b205523d2fa3f79c93292529-640.webp 400w" sizes="110px" decoding="async"></div><div class="author-info-name">Sentixxx</div><div class="author-info-description">记录点点滴滴</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">28</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">98</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Sentixxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fa fa-rss" style="color: #ff6600;"></i></a><a class="social-icon" href="https://github.com/Sentixxx" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:senticx@foxmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://space.bilibili.com/12992364" target="_blank" title="bilibili"><i class="fab fa-bilibili" style="color: #74c0fC;"></i></a><a class="social-icon" href="https://www.zhihu.com/people/sentix" target="_blank" title="zhihu"><i class="fab fa-zhihu" style="color: #008EFF;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%AE%BF%E4%B8%BB%E6%9C%BA"><span class="toc-number">1.</span> <span class="toc-text"> 宿主机</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%A3%E7%90%86%E7%BD%91%E7%BB%9C%E5%88%86%E6%B5%81"><span class="toc-number">1.1.</span> <span class="toc-text"> 代理网络分流</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%AE%E5%BD%95%E6%8C%82%E8%BD%BD"><span class="toc-number">1.2.</span> <span class="toc-text"> 目录挂载</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B2%99%E7%9B%92"><span class="toc-number">1.3.</span> <span class="toc-text"> 沙盒</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9C%AC%E5%9C%B0%E6%9C%BA%E5%99%A8"><span class="toc-number">2.</span> <span class="toc-text"> 本地机器</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%93%E9%80%9A%E8%B7%A8%E7%AB%AF%E5%9B%BE%E7%89%87%E5%89%AA%E8%B4%B4%E6%9D%BF"><span class="toc-number">2.1.</span> <span class="toc-text"> 打通跨端图片剪贴板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%AE%E5%A4%8D-shiftenter-%E4%BA%A4%E4%BA%92%E5%90%9E%E9%94%AE%E9%97%AE%E9%A2%98"><span class="toc-number">2.2.</span> <span class="toc-text"> 修复 Shift+Enter 交互吞键问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A9%BF%E9%80%8F-ssh-%E7%9A%84%E7%B3%BB%E7%BB%9F%E5%BC%B9%E7%AA%97%E9%80%9A%E7%9F%A5"><span class="toc-number">2.3.</span> <span class="toc-text"> 穿透 SSH 的系统弹窗通知</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%99%84%E5%BD%95"><span class="toc-number">2.4.</span> <span class="toc-text"> 附录</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/tgqosx/" title="WOB rainy75键盘踩坑"><img src="https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/fcb9e9bc18973f7b1e2a772f9c48650d.JPG&quot;" alt="WOB rainy75键盘踩坑" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-320.webp 320w, https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-640.webp 640w, https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-1280.webp 1280w, https://img.sentixx.top/_optimized/v1/aba46cbc9d39bb9109d86e40-1920.webp 1920w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tgqosx/" title="WOB rainy75键盘踩坑">WOB rainy75键盘踩坑</a><time datetime="2026-06-16T04:29:00.000Z" title="发表于 2026-06-16 12:29:00">2026-06-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/tgqkz7/" title="AI 时代，什么样的软件还能留下用户？"><img src="https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/65278b91365ae2d07ba765b8428e88dd.png&quot;" alt="AI 时代，什么样的软件还能留下用户？" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-320.webp 320w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-640.webp 640w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-1280.webp 1280w, https://img.sentixx.top/_optimized/v1/62efaee1c5e9791ae21ef3b1-1920.webp 1920w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tgqkz7/" title="AI 时代，什么样的软件还能留下用户？">AI 时代，什么样的软件还能留下用户？</a><time datetime="2026-06-16T03:06:00.000Z" title="发表于 2026-06-16 11:06:00">2026-06-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/tggeip/" title="从一个状态栏到一套框架：AI 如何改变了软件的写法"><img class="cover-fit-contain" src="https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/2026/06/5d2497647f27acd6118d3aa93bd16c30.png&quot;" alt="从一个状态栏到一套框架：AI 如何改变了软件的写法" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-320.webp 320w, https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-640.webp 640w, https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-1280.webp 1280w, https://img.sentixx.top/_optimized/v1/cb3cdc196f96a126323705c7-1920.webp 1369w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tggeip/" title="从一个状态栏到一套框架：AI 如何改变了软件的写法">从一个状态栏到一套框架：AI 如何改变了软件的写法</a><time datetime="2026-06-11T06:11:00.000Z" title="发表于 2026-06-11 14:11:00">2026-06-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/tg7p64/" title="谈谈Codex的一些坑"><img src="https://img.sentixx.top/_optimized/v1/02a740d233a02ac0b4f2b596-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://pixiv.re/77884053.jpg&quot;" alt="谈谈Codex的一些坑" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/02a740d233a02ac0b4f2b596-320.webp 320w, https://img.sentixx.top/_optimized/v1/02a740d233a02ac0b4f2b596-640.webp 640w, https://img.sentixx.top/_optimized/v1/02a740d233a02ac0b4f2b596-1280.webp 1026w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tg7p64/" title="谈谈Codex的一些坑">谈谈Codex的一些坑</a><time datetime="2026-06-05T22:22:00.000Z" title="发表于 2026-06-06 06:22:00">2026-06-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/tft9gu/" title="github 图床迁移记录"><img src="https://img.sentixx.top/_optimized/v1/c1d5b00830d6ab0dedb00bc9-320.webp" onerror="this.removeAttribute('srcset');this.onerror=null;this.src=&quot;https://img.sentixx.top/pic/8dc8caf1b137b1db4055283c5b0c8be6_720.png&quot;" alt="github 图床迁移记录" loading="lazy" srcset="https://img.sentixx.top/_optimized/v1/c1d5b00830d6ab0dedb00bc9-320.webp 320w, https://img.sentixx.top/_optimized/v1/c1d5b00830d6ab0dedb00bc9-640.webp 640w, https://img.sentixx.top/_optimized/v1/c1d5b00830d6ab0dedb00bc9-1280.webp 1182w" sizes="60px" decoding="async"></a><div class="content"><a class="title" href="/posts/tft9gu/" title="github 图床迁移记录">github 图床迁移记录</a><time datetime="2026-05-29T18:17:00.000Z" title="发表于 2026-05-30 02:17:00">2026-05-30</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2025 - 2027 By Sentixxx</span></div><div class="footer_custom_text"><a href="https://beian.miit.gov.cn" target="_blank">沪ICP备2025112621号-1</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"><script>(async () => {
-  const showKatex = () => {
-    document.querySelectorAll('#article-container .katex').forEach(el => el.classList.add('katex-show'))
-  }
+<div class="code" data-use="cmd"><div class="code-bar"><span>Shell</span><em>命令</em><button type="button" class="code-nums" aria-pressed="false">行号</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div><pre tabindex="0"><code><span class="ln"><span class="hljs-comment"># ~/mnt/agent-sandbox/runtime/home/.claude/hooks/wezterm-watchdog.sh</span>
+</span><span class="ln"><span class="hljs-keyword">if</span> [ <span class="hljs-string">&quot;<span class="hljs-variable">$elapsed</span>&quot;</span> <span class="hljs-attr">-ge</span> 600 ] &amp;&amp; [ ! <span class="hljs-attr">-f</span> <span class="hljs-string">&quot;<span class="hljs-variable">$toasted_file</span>&quot;</span> ]; <span class="hljs-keyword">then</span>
+</span><span class="ln">	osc_progress 2 0
+</span><span class="ln">	osc_toast <span class="hljs-string">&quot;Claude 还在跑 10m+&quot;</span>
+</span><span class="ln">	osc_bell
+</span><span class="ln">	<span class="hljs-built_in">touch</span> <span class="hljs-string">&quot;<span class="hljs-variable">$toasted_file</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$escalated_file</span>&quot;</span>
+</span><span class="ln"><span class="hljs-keyword">elif</span> [ <span class="hljs-string">&quot;<span class="hljs-variable">$elapsed</span>&quot;</span> <span class="hljs-attr">-ge</span> 180 ] &amp;&amp; [ ! <span class="hljs-attr">-f</span> <span class="hljs-string">&quot;<span class="hljs-variable">$escalated_file</span>&quot;</span> ]; <span class="hljs-keyword">then</span>
+</span><span class="ln">	osc_progress 4 0
+</span><span class="ln">	<span class="hljs-built_in">touch</span> <span class="hljs-string">&quot;<span class="hljs-variable">$escalated_file</span>&quot;</span>
+</span><span class="ln"><span class="hljs-keyword">fi</span>
+</span></code></pre></div>
+<h3 id="附录">附录<a class="anchor" href="#附录" aria-label="本节链接">#</a></h3>
+<p>项目地址：<a href="https://github.com/moesin-lab/agent-sandbox" target="_blank" rel="noopener noreferrer">https://github.com/moesin-lab/agent-sandbox</a></p>
 
-  if (!window.katex_js_css) {
-    window.katex_js_css = true
-    await btf.getCSS('https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css')
-    if (false) {
-      await btf.getScript('https://cdn.jsdelivr.net/npm/katex/dist/contrib/copy-tex.min.js')
-    }
-  }
-
-  showKatex()
-})()</script></div><script async="" data-pjax="" src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索" type="text"></div><hr><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><!-- hexo injector body_end start --><script>(function(){if(!document.querySelector("pre.mermaid"))return;var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";s.onload=function(){window.mermaid.initialize({startOnLoad:false,theme:"dark"});window.mermaid.run({querySelector:"pre.mermaid"});};document.head.appendChild(s);})();</script><!-- hexo injector body_end end --></body></html>
+      </div>
+      <p class="tags"><a href="/tags/VibeCoding/">VibeCoding</a><a href="/tags/开发环境/">开发环境</a><a href="/tags/Agent/">Agent</a><a href="/tags/工具链/">工具链</a></p>
+      <p class="notice">本文首发于 <a href="/posts/teyg1w/">https://blog.sentixx.top/posts/teyg1w/</a>，采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noopener">CC BY-NC-SA 4.0</a> 许可。</p>
+      <footer class="end">
+  <p class="done">读完了</p>
+  <svg class="flower" viewBox="0 0 700 112" aria-hidden="true"><path class="w" pathLength="1" d="M350 44C351 54 349 60 350 68"/><path class="w w2" pathLength="1" d="M350 68C346 92 250 74 176 108"/><path class="w w2" pathLength="1" d="M350 68C354 92 450 74 524 108"/><path class="lf" style="transform-origin:262px 88px" d="M262 88C256 78 244 74 232 76C236 86 250 92 262 88Z"/><path class="lf" style="transform-origin:438px 88px" d="M438 88C444 78 456 74 468 76C464 86 450 92 438 88Z"/><g class="bloom" transform="translate(350 46)"><circle class="halo" r="17" cy="-7"/><path class="p p1" style="--r:-42deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/><path class="p p2" style="--r:42deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/><path class="p p3" style="--r:-20deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/><path class="p p4" style="--r:20deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/><path class="p p5" style="--r:0deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/></g></svg>
+  <nav class="pair" aria-label="相邻文章"><a href="/posts/teb7x0/" rel="prev"><span>上一篇</span><b>2026 年 4 月 30 日随记</b></a><a href="/posts/tfmxb7/" rel="next"><span>下一篇</span><b>小小回顾一下过去的大学四年</b></a></nav>
+  <section class="kin" aria-labelledby="kin"><svg class="roots" viewBox="0 0 700 96" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M345 0C345.3 46 268.3 34 205.3 56S116.7 74 116.7 96"/><path class="hair" pathLength="1" d="M205.3 56q-6 16 6 30"/><path pathLength="1" d="M350 0C350 46 350 34 350 56S350 74 350 96"/><path class="hair" pathLength="1" d="M350 56q8 16 -4 30"/><path pathLength="1" d="M355 0C354.7 46 431.7 34 494.7 56S583.3 74 583.3 96"/><path class="hair" pathLength="1" d="M494.7 56q8 16 -4 30"/></svg><h2 id="kin">根系相连<small>相关文章</small></h2><ul><li style="--i:0"><a href="/posts/tdfbcc/"><span>同写「VibeCoding」</span><b>代码里没写下来的那条规矩：AI 时代被放大的老 bug</b><time datetime="2026-04-13">2026-04-13</time></a></li><li style="--i:1"><a href="/posts/tgqkz7/"><span>同写「Agent」</span><b>AI 时代，什么样的软件还能留下用户？</b><time datetime="2026-06-16">2026-06-16</time></a></li><li style="--i:2"><a href="/posts/te413j/"><span>同写「Agent」</span><b>血泪教训：Agent 提 PR 太快把号干封了，聊聊我的 MCP + 沙盒防封折腾记录</b><time datetime="2026-04-27">2026-04-27</time></a></li></ul></section>
+  <p><a class="home-link" href="/#gem">回到这片森林 · 晶石</a></p>
+</footer>
+    </article>
+    
+  </div>
+  <aside class="rail"><nav class="toc" aria-label="本文目录"><a href="#宿主机"><span>宿主机</span></a><a href="#代理网络分流" class="sub"><span>代理网络分流</span></a><a href="#目录挂载" class="sub"><span>目录挂载</span></a><a href="#沙盒" class="sub"><span>沙盒</span></a><a href="#本地机器"><span>本地机器</span></a><a href="#打通跨端图片剪贴板" class="sub"><span>打通跨端图片剪贴板</span></a><a href="#修复-shiftenter-交互吞键问题" class="sub"><span>修复 Shift+Enter 交互吞键问题</span></a><a href="#穿透-ssh-的系统弹窗通知" class="sub"><span>穿透 SSH 的系统弹窗通知</span></a><a href="#附录" class="sub"><span>附录</span></a></nav></aside>
+  <div class="reader" role="toolbar" aria-label="阅读工具"><button type="button" data-size="std" aria-pressed="true" aria-label="标准字号">字</button><button type="button" data-size="big" aria-pressed="false" aria-label="舒适大字">字</button><button type="button" class="now" data-flip aria-label="切到夜里"><svg class="sun" aria-hidden="true"><use href="#i-clear"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span data-skyline></span></button><button type="button" id="up" aria-label="回到顶部"><svg aria-hidden="true"><use href="#i-up"/></svg></button></div>
+</div>
+</main>
+<dialog id="lightbox" aria-label="放大的图片"><figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></dialog>
+<footer class="foot">
+  <nav aria-label="联系与订阅"><a href="https://github.com/Sentixxx" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://space.bilibili.com/12992364" rel="me noopener"><svg aria-hidden="true"><use href="#i-bilibili"/></svg>bilibili</a><a href="https://www.zhihu.com/people/sentix" rel="me noopener"><svg aria-hidden="true"><use href="#i-zhihu"/></svg>知乎</a><a href="mailto:senticx@foxmail.com" rel="me noopener"><svg aria-hidden="true"><use href="#i-mail"/></svg>邮件</a><a href="/rss.xml" rel="me noopener"><svg aria-hidden="true"><use href="#i-rss"/></svg>RSS</a></nav>
+  <p><span>© 2025–2026 Sentixxx</span><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noopener">CC BY-NC-SA 4.0</a><a href="https://beian.miit.gov.cn" rel="noopener">沪ICP备2025112621号-1</a></p>
+</footer>
+<dialog id="search" aria-label="搜索文章" data-src="/search.json?v=acac5a9536">
+  <input type="search" placeholder="搜标题、标签、分类或正文" aria-label="搜索文章" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  <p class="count" role="status"></p>
+  <ul class="results"></ul>
+</dialog>
+<p id="toast" role="status"></p>
+</body>
+</html>

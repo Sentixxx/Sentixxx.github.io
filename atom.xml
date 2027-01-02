@@ -1,381 +1,170 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <author>
-    <name>Sentixxx</name>
-  </author>
-  <generator uri="https://hexo.io/">Hexo</generator>
-  <icon>https://blog.sentixx.top/img/favicon.ico</icon>
-  <id>https://blog.sentixx.top/</id>
-  <link href="https://blog.sentixx.top/" rel="alternate"/>
-  <link href="https://blog.sentixx.top/atom.xml" rel="self"/>
-  <rights>All rights reserved 2027, Sentixxx</rights>
-  <subtitle>无名小站</subtitle>
-  <title>墨池码窖 | Sentixxx's Blog</title>
-  <updated>2026-06-20T09:30:14.000Z</updated>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="WOB" scheme="https://blog.sentixx.top/tags/WOB/"/>
-    <category term="Rainy75" scheme="https://blog.sentixx.top/tags/Rainy75/"/>
-    <category term="机械键盘" scheme="https://blog.sentixx.top/tags/%E6%9C%BA%E6%A2%B0%E9%94%AE%E7%9B%98/"/>
-    <category term="VIA" scheme="https://blog.sentixx.top/tags/VIA/"/>
-    <category term="macOS" scheme="https://blog.sentixx.top/tags/macOS/"/>
-    <category term="键盘改键" scheme="https://blog.sentixx.top/tags/%E9%94%AE%E7%9B%98%E6%94%B9%E9%94%AE/"/>
-    <id>https://blog.sentixx.top/posts/tgqosx/</id>
-    <link href="https://blog.sentixx.top/posts/tgqosx/"/>
-    <published>2026-06-16T04:29:00.000Z</published>
-    <summary>记录 WOB Rainy75 在 macOS 下的 2.4G 开关和 Mac 模式键位问题，以及通过 VIA 调整键位映射的解决过程。</summary>
-    <title>WOB rainy75键盘踩坑</title>
-    <updated>2026-06-20T09:30:14.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="随笔评论" scheme="https://blog.sentixx.top/categories/%E9%9A%8F%E7%AC%94%E8%AF%84%E8%AE%BA/"/>
-    <category term="AI" scheme="https://blog.sentixx.top/tags/AI/"/>
-    <category term="LLM" scheme="https://blog.sentixx.top/tags/LLM/"/>
-    <category term="Agent" scheme="https://blog.sentixx.top/tags/Agent/"/>
-    <category term="VibeCoding" scheme="https://blog.sentixx.top/tags/VibeCoding/"/>
-    <category term="软件开发" scheme="https://blog.sentixx.top/tags/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/"/>
-    <category term="产品思考" scheme="https://blog.sentixx.top/tags/%E4%BA%A7%E5%93%81%E6%80%9D%E8%80%83/"/>
-    <category term="开源软件" scheme="https://blog.sentixx.top/tags/%E5%BC%80%E6%BA%90%E8%BD%AF%E4%BB%B6/"/>
-    <category term="独立软件" scheme="https://blog.sentixx.top/tags/%E7%8B%AC%E7%AB%8B%E8%BD%AF%E4%BB%B6/"/>
-    <id>https://blog.sentixx.top/posts/tgqkz7/</id>
-    <link href="https://blog.sentixx.top/posts/tgqkz7/"/>
-    <published>2026-06-16T03:06:00.000Z</published>
-    <summary>从开源壁纸软件和 AI 辅助项目的观察出发，讨论当软件越来越容易被复刻时，独立软件还能靠什么让用户继续留下来。</summary>
-    <title>AI 时代，什么样的软件还能留下用户？</title>
-    <updated>2026-06-20T10:22:37.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="随笔评论" scheme="https://blog.sentixx.top/categories/%E9%9A%8F%E7%AC%94%E8%AF%84%E8%AE%BA/"/>
-    <category term="AI-GENERATED" scheme="https://blog.sentixx.top/tags/AI-GENERATED/"/>
-    <category term="AI" scheme="https://blog.sentixx.top/tags/AI/"/>
-    <category term="LLM" scheme="https://blog.sentixx.top/tags/LLM/"/>
-    <category term="软件开发" scheme="https://blog.sentixx.top/tags/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/"/>
-    <category term="产品思考" scheme="https://blog.sentixx.top/tags/%E4%BA%A7%E5%93%81%E6%80%9D%E8%80%83/"/>
-    <category term="软件架构" scheme="https://blog.sentixx.top/tags/%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84/"/>
-    <category term="开源" scheme="https://blog.sentixx.top/tags/%E5%BC%80%E6%BA%90/"/>
-    <id>https://blog.sentixx.top/posts/tggeip/</id>
-    <link href="https://blog.sentixx.top/posts/tggeip/"/>
-    <published>2026-06-11T06:11:00.000Z</published>
-    <summary>从自定义 pi 状态栏插件的经历出发，探讨 LLM 如何填平软件高定制性的门槛，并提出 AI 原生时代软件架构的核心方向——模块化、声明式配置与框架化，而非大一统的功能堆砌。</summary>
-    <title>从一个状态栏到一套框架：AI 如何改变了软件的写法</title>
-    <updated>2026-06-20T10:16:24.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="Codex" scheme="https://blog.sentixx.top/tags/Codex/"/>
-    <category term="OpenAI" scheme="https://blog.sentixx.top/tags/OpenAI/"/>
-    <category term="AIAgent" scheme="https://blog.sentixx.top/tags/AIAgent/"/>
-    <category term="GitHubPlugin" scheme="https://blog.sentixx.top/tags/GitHubPlugin/"/>
-    <category term="Skill" scheme="https://blog.sentixx.top/tags/Skill/"/>
-    <category term="项目规则" scheme="https://blog.sentixx.top/tags/%E9%A1%B9%E7%9B%AE%E8%A7%84%E5%88%99/"/>
-    <id>https://blog.sentixx.top/posts/tg7p64/</id>
-    <link href="https://blog.sentixx.top/posts/tg7p64/"/>
-    <published>2026-06-05T22:22:00.000Z</published>
-    <summary>记录高强度使用 Codex 桌面端和 GitHub 插件时，插件 skill 覆盖项目规则导致输出偏离约定的一次踩坑经历。</summary>
-    <title>谈谈Codex的一些坑</title>
-    <updated>2026-06-20T07:30:58.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="归档测试" scheme="https://blog.sentixx.top/categories/%E5%BD%92%E6%A1%A3%E6%B5%8B%E8%AF%95/"/>
-    <category term="日记" scheme="https://blog.sentixx.top/tags/%E6%97%A5%E8%AE%B0/"/>
-    <category term="碎碎念" scheme="https://blog.sentixx.top/tags/%E7%A2%8E%E7%A2%8E%E5%BF%B5/"/>
-    <category term="hide" scheme="https://blog.sentixx.top/tags/hide/"/>
-    <id>https://blog.sentixx.top/posts/tftd0vam/</id>
-    <link href="https://blog.sentixx.top/posts/tftd0vam/"/>
-    <published>2026-05-29T19:34:00.000Z</published>
-    <summary>
-      <![CDATA[<div class="callout" data-callout="diary">
-<div class="callout-title">
-<div class="callout-title-icon">
-<svg]]>
-    </summary>
-    <title>测试</title>
-    <updated>2026-06-20T07:18:46.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="GitHub" scheme="https://blog.sentixx.top/tags/GitHub/"/>
-    <category term="图床" scheme="https://blog.sentixx.top/tags/%E5%9B%BE%E5%BA%8A/"/>
-    <category term="CloudflareR2" scheme="https://blog.sentixx.top/tags/CloudflareR2/"/>
-    <category term="PicGo" scheme="https://blog.sentixx.top/tags/PicGo/"/>
-    <category term="对象存储" scheme="https://blog.sentixx.top/tags/%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8/"/>
-    <category term="图片迁移" scheme="https://blog.sentixx.top/tags/%E5%9B%BE%E7%89%87%E8%BF%81%E7%A7%BB/"/>
-    <id>https://blog.sentixx.top/posts/tft9gu/</id>
-    <link href="https://blog.sentixx.top/posts/tft9gu/"/>
-    <published>2026-05-29T18:17:00.000Z</published>
-    <summary>记录从 GitHub 图床迁移到 Cloudflare R2 的原因、方案调研，以及通过 PicGo 将图片资源搬迁到 R2 的过程。</summary>
-    <title>github 图床迁移记录</title>
-    <updated>2026-06-20T10:16:32.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="个人日记" scheme="https://blog.sentixx.top/categories/%E4%B8%AA%E4%BA%BA%E6%97%A5%E8%AE%B0/"/>
-    <category term="大学" scheme="https://blog.sentixx.top/tags/%E5%A4%A7%E5%AD%A6/"/>
-    <category term="阶段总结" scheme="https://blog.sentixx.top/tags/%E9%98%B6%E6%AE%B5%E6%80%BB%E7%BB%93/"/>
-    <category term="生活记录" scheme="https://blog.sentixx.top/tags/%E7%94%9F%E6%B4%BB%E8%AE%B0%E5%BD%95/"/>
-    <category term="成长复盘" scheme="https://blog.sentixx.top/tags/%E6%88%90%E9%95%BF%E5%A4%8D%E7%9B%98/"/>
-    <id>https://blog.sentixx.top/posts/tfmxb7/</id>
-    <link href="https://blog.sentixx.top/posts/tfmxb7/"/>
-    <published>2026-05-26T08:08:00.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="写在前面"><a class="markdownIt-Anchor" href="#写在前面"></a>]]>
-    </summary>
-    <title>小小回顾一下过去的大学四年</title>
-    <updated>2026-05-29T18:59:15.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="工程方法" scheme="https://blog.sentixx.top/categories/%E5%B7%A5%E7%A8%8B%E6%96%B9%E6%B3%95/"/>
-    <category term="Agent" scheme="https://blog.sentixx.top/tags/Agent/"/>
-    <category term="VibeCoding" scheme="https://blog.sentixx.top/tags/VibeCoding/"/>
-    <category term="开发环境" scheme="https://blog.sentixx.top/tags/%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/"/>
-    <category term="工具链" scheme="https://blog.sentixx.top/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/"/>
-    <id>https://blog.sentixx.top/posts/teyg1w/</id>
-    <link href="https://blog.sentixx.top/posts/teyg1w/"/>
-    <published>2026-05-13T02:53:00.000Z</published>
-    <summary>
-      <![CDATA[<p>正如之前所提，我为适配 ClaudeCode 专门配置了一套沙盒体系。最近，我打算借此机会系统地梳理一下这套环境目前的搭建现状与进展。</p>
-<p>如果从一个完整的视角来看，这套体系其实应该分为沙盒、宿主机以及本地机器。</p>
-<h1 id="宿主机"><a]]>
-    </summary>
-    <title>聊聊我的 VibeCoding 环境配置记录</title>
-    <updated>2026-05-29T18:59:15.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="个人日记" scheme="https://blog.sentixx.top/categories/%E4%B8%AA%E4%BA%BA%E6%97%A5%E8%AE%B0/"/>
-    <category term="碎碎念" scheme="https://blog.sentixx.top/tags/%E7%A2%8E%E7%A2%8E%E5%BF%B5/"/>
-    <category term="Typst" scheme="https://blog.sentixx.top/tags/Typst/"/>
-    <category term="学习记录" scheme="https://blog.sentixx.top/tags/%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/"/>
-    <id>https://blog.sentixx.top/posts/teb7x0/</id>
-    <link href="https://blog.sentixx.top/posts/teb7x0/"/>
-    <published>2026-04-30T13:53:00.000Z</published>
-    <summary>
-      <![CDATA[<p>当 token 用完了，就会停下来想学点什么了，有一种强制戒网瘾的美</p>
-<hr />
-<p>今天来品鉴一下 <code>typst</code></p>
-<hr />
-<p><code>typst</code> 的编辑支持好像有点烂啊，用着不如 markdown]]>
-    </summary>
-    <title>20260430215324</title>
-    <updated>2026-05-27T11:41:35.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="GitHub" scheme="https://blog.sentixx.top/tags/GitHub/"/>
-    <category term="排障" scheme="https://blog.sentixx.top/tags/%E6%8E%92%E9%9A%9C/"/>
-    <category term="VSCode" scheme="https://blog.sentixx.top/tags/VSCode/"/>
-    <category term="凭证管理" scheme="https://blog.sentixx.top/tags/%E5%87%AD%E8%AF%81%E7%AE%A1%E7%90%86/"/>
-    <category term="AI-GENERATED" scheme="https://blog.sentixx.top/tags/AI-GENERATED/"/>
-    <id>https://blog.sentixx.top/posts/te7ppp/</id>
-    <link href="https://blog.sentixx.top/posts/te7ppp/"/>
-    <published>2026-04-28T16:27:00.000Z</published>
-    <summary>记录一次在 VS Code Attach 到运行中容器时，Git push 一直丢凭证的排障过程，以及为什么根因不在 PAT，而在 VS Code 自动注入的 Git credential helper。</summary>
-    <title>我的 Github 凭证怎么总失效？原来是 VSCode 搞的鬼</title>
-    <updated>2026-06-20T10:17:09.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="工程方法" scheme="https://blog.sentixx.top/categories/%E5%B7%A5%E7%A8%8B%E6%96%B9%E6%B3%95/"/>
-    <category term="GitHub" scheme="https://blog.sentixx.top/tags/GitHub/"/>
-    <category term="AI-GENERATED" scheme="https://blog.sentixx.top/tags/AI-GENERATED/"/>
-    <category term="Agent" scheme="https://blog.sentixx.top/tags/Agent/"/>
-    <category term="MCP" scheme="https://blog.sentixx.top/tags/MCP/"/>
-    <category term="风控" scheme="https://blog.sentixx.top/tags/%E9%A3%8E%E6%8E%A7/"/>
-    <id>https://blog.sentixx.top/posts/te413j/</id>
-    <link href="https://blog.sentixx.top/posts/te413j/"/>
-    <published>2026-04-26T16:42:00.000Z</published>
-    <summary>记录为了防止 AI Agent 滥用 GitHub API 导致封号，通过 VS Code 凭证注入与 MCP 网络沙盒结合，彻底剥离容器内 PAT 的折腾过程。</summary>
-    <title>血泪教训：Agent 提 PR 太快把号干封了，聊聊我的 MCP + 沙盒防封折腾记录</title>
-    <updated>2026-06-20T10:17:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="个人日记" scheme="https://blog.sentixx.top/categories/%E4%B8%AA%E4%BA%BA%E6%97%A5%E8%AE%B0/"/>
-    <category term="碎碎念" scheme="https://blog.sentixx.top/tags/%E7%A2%8E%E7%A2%8E%E5%BF%B5/"/>
-    <category term="GitHub" scheme="https://blog.sentixx.top/tags/GitHub/"/>
-    <category term="Agent" scheme="https://blog.sentixx.top/tags/Agent/"/>
-    <category term="工具观察" scheme="https://blog.sentixx.top/tags/%E5%B7%A5%E5%85%B7%E8%A7%82%E5%AF%9F/"/>
-    <id>https://blog.sentixx.top/posts/tdygvm/</id>
-    <link href="https://blog.sentixx.top/posts/tdygvm/"/>
-    <published>2026-04-23T16:38:00.000Z</published>
-    <summary>
-      <![CDATA[<p>最近发现一个 agent 抽鞭子技巧，不停追问他有没有更好的方案，就把更好的端上来了</p>
-<hr />
-<p>我去，还能自动追踪 PR，又是小惊喜</p>
-<p><img]]>
-    </summary>
-    <title>20260424003810</title>
-    <updated>2026-05-29T18:59:15.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="工程方法" scheme="https://blog.sentixx.top/categories/%E5%B7%A5%E7%A8%8B%E6%96%B9%E6%B3%95/"/>
-    <category term="AI-GENERATED" scheme="https://blog.sentixx.top/tags/AI-GENERATED/"/>
-    <category term="VibeCoding" scheme="https://blog.sentixx.top/tags/VibeCoding/"/>
-    <category term="AI编程" scheme="https://blog.sentixx.top/tags/AI%E7%BC%96%E7%A8%8B/"/>
-    <category term="工程规范" scheme="https://blog.sentixx.top/tags/%E5%B7%A5%E7%A8%8B%E8%A7%84%E8%8C%83/"/>
-    <category term="技术债" scheme="https://blog.sentixx.top/tags/%E6%8A%80%E6%9C%AF%E5%80%BA/"/>
-    <id>https://blog.sentixx.top/posts/tdfbcc/</id>
-    <link href="https://blog.sentixx.top/posts/tdfbcc/"/>
-    <published>2026-04-13T08:24:00.000Z</published>
-    <summary>
-      <![CDATA[<blockquote>
-<p>本文部分内容采用 AI 辅助生成，核心素材与推演逻辑均提炼自排查该 Bug 时的真实 Session 对话文本。</p>
-<p>越读越烂，返工一下 —— 2026.4.20</p>
-</blockquote>
-<h1]]>
-    </summary>
-    <title>代码里没写下来的那条规矩：AI 时代被放大的老 bug</title>
-    <updated>2026-06-20T10:16:47.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="学习笔记" scheme="https://blog.sentixx.top/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
-    <category term="论文阅读" scheme="https://blog.sentixx.top/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
-    <category term="GFS" scheme="https://blog.sentixx.top/tags/GFS/"/>
-    <category term="分布式存储" scheme="https://blog.sentixx.top/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E5%AD%98%E5%82%A8/"/>
-    <id>https://blog.sentixx.top/posts/tahkyp/</id>
-    <link href="https://blog.sentixx.top/posts/tahkyp/"/>
-    <published>2026-02-15T06:06:00.000Z</published>
-    <summary>GFS 深度笔记：一文读懂分布式系统如何平衡性能与一致性</summary>
-    <title>论文阅读：The Google File System</title>
-    <updated>2026-05-29T18:59:15.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="学习笔记" scheme="https://blog.sentixx.top/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
-    <category term="MapReduce" scheme="https://blog.sentixx.top/tags/MapReduce/"/>
-    <category term="分布式系统" scheme="https://blog.sentixx.top/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F/"/>
-    <category term="论文阅读" scheme="https://blog.sentixx.top/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
-    <id>https://blog.sentixx.top/posts/37682/</id>
-    <link href="https://blog.sentixx.top/posts/37682/"/>
-    <published>2025-12-10T06:45:00.000Z</published>
-    <summary>阅读MapReduce的学习笔记</summary>
-    <title>论文阅读：MapReduce</title>
-    <updated>2026-05-29T18:59:15.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="Windows" scheme="https://blog.sentixx.top/tags/Windows/"/>
-    <category term="Socket" scheme="https://blog.sentixx.top/tags/Socket/"/>
-    <category term="网络编程" scheme="https://blog.sentixx.top/tags/%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/"/>
-    <category term="排障" scheme="https://blog.sentixx.top/tags/%E6%8E%92%E9%9A%9C/"/>
-    <id>https://blog.sentixx.top/posts/39317/</id>
-    <link href="https://blog.sentixx.top/posts/39317/"/>
-    <published>2025-03-06T08:57:00.000Z</published>
-    <summary>
-      <![CDATA[<p>有一个项目需要运行在本地 http 服务器的 8080 端口上，之前还好的，今天突然就提示 <code>以一种访问权限不允许的方式做了一个访问套接字的尝试</code>，<br />
-在管理员模式下运行 <code>netstat -ano | findstr]]>
-    </summary>
-    <title>以一种访问权限不允许的方式做了一个访问套接字的尝试处理</title>
-    <updated>2026-05-27T11:41:35.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="对象存储" scheme="https://blog.sentixx.top/tags/%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8/"/>
-    <category term="阿里云OSS" scheme="https://blog.sentixx.top/tags/%E9%98%BF%E9%87%8C%E4%BA%91OSS/"/>
-    <category term="URL编码" scheme="https://blog.sentixx.top/tags/URL%E7%BC%96%E7%A0%81/"/>
-    <id>https://blog.sentixx.top/posts/10362/</id>
-    <link href="https://blog.sentixx.top/posts/10362/"/>
-    <published>2025-02-18T14:56:00.000Z</published>
-    <summary>
-      <![CDATA[<p>阿里云 OSS 在解析请求时会把 <code>+</code> 转义成 <code></code>（空格），这点与 S3]]>
-    </summary>
-    <title>阿里云OSS资源路径避坑</title>
-    <updated>2026-05-27T11:41:35.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="C++/CLI" scheme="https://blog.sentixx.top/tags/C-CLI/"/>
-    <category term="CSharp" scheme="https://blog.sentixx.top/tags/CSharp/"/>
-    <category term="DLL" scheme="https://blog.sentixx.top/tags/DLL/"/>
-    <category term="互操作" scheme="https://blog.sentixx.top/tags/%E4%BA%92%E6%93%8D%E4%BD%9C/"/>
-    <id>https://blog.sentixx.top/posts/65504/</id>
-    <link href="https://blog.sentixx.top/posts/65504/"/>
-    <published>2025-02-14T09:48:00.000Z</published>
-    <summary>最近需要将第三方的 DLL 封装成 csharp 的模块，可是我没有源码，只有头文件，网上综合调查了方案，最后选择了 C++/CLI</summary>
-    <title>CPPCLI将第三方DLL链接到CSharp项目</title>
-    <updated>2026-05-27T11:41:35.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="tcpdump" scheme="https://blog.sentixx.top/tags/tcpdump/"/>
-    <category term="抓包" scheme="https://blog.sentixx.top/tags/%E6%8A%93%E5%8C%85/"/>
-    <category term="网络排障" scheme="https://blog.sentixx.top/tags/%E7%BD%91%E7%BB%9C%E6%8E%92%E9%9A%9C/"/>
-    <id>https://blog.sentixx.top/posts/20647/</id>
-    <link href="https://blog.sentixx.top/posts/20647/"/>
-    <published>2025-02-07T13:41:00.000Z</published>
-    <summary>tcpdump抓包时从指定端口抓包不能抓到dst port相关的包解决方法</summary>
-    <title>tcpdump指定dst端口抓包失败</title>
-    <updated>2026-05-27T11:41:35.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Sentixxx</name>
-    </author>
-    <category term="技术实践" scheme="https://blog.sentixx.top/categories/%E6%8A%80%E6%9C%AF%E5%AE%9E%E8%B7%B5/"/>
-    <category term="Markdown" scheme="https://blog.sentixx.top/tags/Markdown/"/>
-    <category term="Hexo" scheme="https://blog.sentixx.top/tags/Hexo/"/>
-    <category term="Frontmatter" scheme="https://blog.sentixx.top/tags/Frontmatter/"/>
-    <category term="源码阅读" scheme="https://blog.sentixx.top/tags/%E6%BA%90%E7%A0%81%E9%98%85%E8%AF%BB/"/>
-    <id>https://blog.sentixx.top/posts/asgbxs/</id>
-    <link href="https://blog.sentixx.top/posts/asgbxs/"/>
-    <published>2025-01-29T13:58:00.000Z</published>
-    <summary>
-      <![CDATA[<blockquote>
-<p>最近在搭建个人博客自动化时，我发现 Hexo 在生成时总会修改 <code>markdown</code> 文件的 <code>front-matter</code>]]>
-    </summary>
-    <title>为什么hexo在生成时会修改md文件</title>
-    <updated>2026-05-27T11:41:35.000Z</updated>
-  </entry>
+<title>林隙</title>
+<subtitle>把弄明白的事，好好写下来。</subtitle>
+<id>https://blog.sentixx.top/</id>
+<link href="https://blog.sentixx.top/"/>
+<link href="https://blog.sentixx.top/atom.xml" rel="self"/>
+<updated>2026-06-20T18:22:37+08:00</updated>
+<author><name>Sentixxx</name></author>
+<entry>
+<title>WOB rainy75键盘踩坑</title>
+<id>https://blog.sentixx.top/posts/tgqosx/</id>
+<link href="https://blog.sentixx.top/posts/tgqosx/"/>
+<published>2026-06-16T12:29:00+08:00</published>
+<updated>2026-06-20T17:30:14+08:00</updated>
+<summary>记录 WOB Rainy75 在 macOS 下的 2.4G 开关和 Mac 模式键位问题，以及通过 VIA 调整键位映射的解决过程。</summary>
+</entry>
+<entry>
+<title>AI 时代，什么样的软件还能留下用户？</title>
+<id>https://blog.sentixx.top/posts/tgqkz7/</id>
+<link href="https://blog.sentixx.top/posts/tgqkz7/"/>
+<published>2026-06-16T11:06:00+08:00</published>
+<updated>2026-06-20T18:22:37+08:00</updated>
+<summary>从开源壁纸软件和 AI 辅助项目的观察出发，讨论当软件越来越容易被复刻时，独立软件还能靠什么让用户继续留下来。</summary>
+</entry>
+<entry>
+<title>从一个状态栏到一套框架：AI 如何改变了软件的写法</title>
+<id>https://blog.sentixx.top/posts/tggeip/</id>
+<link href="https://blog.sentixx.top/posts/tggeip/"/>
+<published>2026-06-11T14:11:00+08:00</published>
+<updated>2026-06-20T18:16:24+08:00</updated>
+<summary>从自定义 pi 状态栏插件的经历出发，探讨 LLM 如何填平软件高定制性的门槛，并提出 AI 原生时代软件架构的核心方向——模块化、声明式配置与框架化，而非大一统的功能堆砌。</summary>
+</entry>
+<entry>
+<title>谈谈Codex的一些坑</title>
+<id>https://blog.sentixx.top/posts/tg7p64/</id>
+<link href="https://blog.sentixx.top/posts/tg7p64/"/>
+<published>2026-06-06T06:22:00+08:00</published>
+<updated>2026-06-20T15:30:58+08:00</updated>
+<summary>记录高强度使用 Codex 桌面端和 GitHub 插件时，插件 skill 覆盖项目规则导致输出偏离约定的一次踩坑经历。</summary>
+</entry>
+<entry>
+<title>github 图床迁移记录</title>
+<id>https://blog.sentixx.top/posts/tft9gu/</id>
+<link href="https://blog.sentixx.top/posts/tft9gu/"/>
+<published>2026-05-30T02:17:00+08:00</published>
+<updated>2026-06-20T18:16:32+08:00</updated>
+<summary>记录从 GitHub 图床迁移到 Cloudflare R2 的原因、方案调研，以及通过 PicGo 将图片资源搬迁到 R2 的过程。</summary>
+</entry>
+<entry>
+<title>小小回顾一下过去的大学四年</title>
+<id>https://blog.sentixx.top/posts/tfmxb7/</id>
+<link href="https://blog.sentixx.top/posts/tfmxb7/"/>
+<published>2026-05-26T16:08:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>今天刚刚搞定毕业论文的全部材料，又安顿好租房的琐事，站在大学与社会的交界线上，我终于有时间坐下来，给自己的这四年写下一篇阶段性的总结。习惯了在网络上用碎片化的文字跟人交流，猛地要写长文，思路难免有些跳跃。</summary>
+</entry>
+<entry>
+<title>聊聊我的 VibeCoding 环境配置记录</title>
+<id>https://blog.sentixx.top/posts/teyg1w/</id>
+<link href="https://blog.sentixx.top/posts/teyg1w/"/>
+<published>2026-05-13T10:53:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>之前提过，我为了适配 ClaudeCode 专门配置了一套沙盒，这里记录一下这套环境目前的搭建情况。 完整来看，它分为沙盒、宿主机以及本地机器三部分。</summary>
+</entry>
+<entry>
+<title>2026 年 4 月 30 日随记</title>
+<id>https://blog.sentixx.top/posts/teb7x0/</id>
+<link href="https://blog.sentixx.top/posts/teb7x0/"/>
+<published>2026-04-30T21:53:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>当 token 用完了，就会停下来想学点什么了，有一种强制戒网瘾的美 今天来品鉴一下 typst typst 的编辑支持好像有点烂啊，用着不如 markdown 舒服</summary>
+</entry>
+<entry>
+<title>我的 Github 凭证怎么总失效？原来是 VSCode 搞的鬼</title>
+<id>https://blog.sentixx.top/posts/te7ppp/</id>
+<link href="https://blog.sentixx.top/posts/te7ppp/"/>
+<published>2026-04-29T00:27:00+08:00</published>
+<updated>2026-06-20T18:17:09+08:00</updated>
+<summary>记录一次在 VS Code Attach 到运行中容器时，Git push 一直丢凭证的排障过程，以及为什么根因不在 PAT，而在 VS Code 自动注入的 Git credential helper。</summary>
+</entry>
+<entry>
+<title>血泪教训：Agent 提 PR 太快把号干封了，聊聊我的 MCP + 沙盒防封折腾记录</title>
+<id>https://blog.sentixx.top/posts/te413j/</id>
+<link href="https://blog.sentixx.top/posts/te413j/"/>
+<published>2026-04-27T00:42:00+08:00</published>
+<updated>2026-06-20T18:17:00+08:00</updated>
+<summary>记录为了防止 AI Agent 滥用 GitHub API 导致封号，通过 VS Code 凭证注入与 MCP 网络沙盒结合，彻底剥离容器内 PAT 的折腾过程。</summary>
+</entry>
+<entry>
+<title>2026 年 4 月 24 日随记</title>
+<id>https://blog.sentixx.top/posts/tdygvm/</id>
+<link href="https://blog.sentixx.top/posts/tdygvm/"/>
+<published>2026-04-24T00:38:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>最近发现一个 agent 抽鞭子技巧，不停追问他有没有更好的方案，就把更好的端上来了 我去，还能自动追踪 PR，又是小惊喜 又琢磨了一个小技巧：使用 /btw ，提示词 “评估一下现在的上下文质量”，就可以有一个稍微明确…</summary>
+</entry>
+<entry>
+<title>代码里没写下来的那条规矩：AI 时代被放大的老 bug</title>
+<id>https://blog.sentixx.top/posts/tdfbcc/</id>
+<link href="https://blog.sentixx.top/posts/tdfbcc/"/>
+<published>2026-04-13T16:24:00+08:00</published>
+<updated>2026-06-20T18:16:47+08:00</updated>
+<summary>本文部分内容采用 AI 辅助生成，核心素材与推演逻辑均提炼自排查该 Bug 时的真实 Session 对话文本。</summary>
+</entry>
+<entry>
+<title>论文阅读：The Google File System</title>
+<id>https://blog.sentixx.top/posts/tahkyp/</id>
+<link href="https://blog.sentixx.top/posts/tahkyp/"/>
+<published>2026-02-15T14:06:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>GFS 深度笔记：一文读懂分布式系统如何平衡性能与一致性</summary>
+</entry>
+<entry>
+<title>论文阅读：MapReduce</title>
+<id>https://blog.sentixx.top/posts/37682/</id>
+<link href="https://blog.sentixx.top/posts/37682/"/>
+<published>2025-12-10T14:45:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>阅读MapReduce的学习笔记</summary>
+</entry>
+<entry>
+<title>以一种访问权限不允许的方式做了一个访问套接字的尝试处理</title>
+<id>https://blog.sentixx.top/posts/39317/</id>
+<link href="https://blog.sentixx.top/posts/39317/"/>
+<published>2025-03-06T16:57:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>有一个项目需要运行在本地 http 服务器的 8080 端口上，之前还好的，今天突然就提示 以一种访问权限不允许的方式做了一个访问套接字的尝试， 在管理员模式下运行 netstat -ano | findstr 8080…</summary>
+</entry>
+<entry>
+<title>阿里云OSS资源路径避坑</title>
+<id>https://blog.sentixx.top/posts/10362/</id>
+<link href="https://blog.sentixx.top/posts/10362/"/>
+<published>2025-02-18T22:56:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>阿里云 OSS 在解析请求时会把 + 转义成 （空格），这点与 S3 恰恰相反，需要做预处理</summary>
+</entry>
+<entry>
+<title>CPPCLI将第三方DLL链接到CSharp项目</title>
+<id>https://blog.sentixx.top/posts/65504/</id>
+<link href="https://blog.sentixx.top/posts/65504/"/>
+<published>2025-02-14T17:48:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>最近需要将第三方的 DLL 封装成 csharp 的模块，可是我没有源码，只有头文件，网上综合调查了方案，最后选择了 C++/CLI</summary>
+</entry>
+<entry>
+<title>tcpdump指定dst端口抓包失败</title>
+<id>https://blog.sentixx.top/posts/20647/</id>
+<link href="https://blog.sentixx.top/posts/20647/"/>
+<published>2025-02-07T21:41:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>tcpdump抓包时从指定端口抓包不能抓到dst port相关的包解决方法</summary>
+</entry>
+<entry>
+<title>为什么hexo在生成时会修改md文件</title>
+<id>https://blog.sentixx.top/posts/asgbxs/</id>
+<link href="https://blog.sentixx.top/posts/asgbxs/"/>
+<published>2025-01-29T21:58:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>最近在搭建个人博客自动化时，我发现 Hexo 在生成时总会修改 markdown 文件的 front-matter 部分，修改内容集中在日期和标题相关的字段，并且会自动为其添加引号。</summary>
+</entry>
+<entry>
+<title>zerotier自建planet容器迁移</title>
+<id>https://blog.sentixx.top/posts/28320/</id>
+<link href="https://blog.sentixx.top/posts/28320/"/>
+<published>2025-01-29T21:35:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>记录zerotier的迁移</summary>
+</entry>
 </feed>
