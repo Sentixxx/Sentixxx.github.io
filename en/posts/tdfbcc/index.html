@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rule nobody wrote down in the code: an old kind of bug, amplified by AI | Linxi</title>
+<meta name="description" content="Parts of this post were written with AI assistance. The core material and the reasoning all come from the real session transcripts of debugging this bug.">
+<link rel="canonical" href="https://blog.sentixx.top/en/posts/tdfbcc/">
+<link rel="alternate" hreflang="zh-CN" href="https://blog.sentixx.top/posts/tdfbcc/">
+<link rel="alternate" hreflang="en" href="https://blog.sentixx.top/en/posts/tdfbcc/">
+<link rel="alternate" hreflang="x-default" href="https://blog.sentixx.top/posts/tdfbcc/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="The rule nobody wrote down in the code: an old kind of bug, amplified by AI">
+<meta property="og:description" content="Parts of this post were written with AI assistance. The core material and the reasoning all come from the real session transcripts of debugging this bug.">
+<meta property="og:url" content="https://blog.sentixx.top/en/posts/tdfbcc/">
+<meta property="og:site_name" content="Linxi">
+<meta property="og:image" content="https://pixiv.re/59502083.jpg">
+<meta name="google-site-verification" content="xPPGDBmsB6lrA0CjgdkkWl0aVW38-ffad9pLicXVq2k">
+<meta name="color-scheme" content="light dark">
+<script>(()=>{var n="linxi-mode",s=["3d","lite"];function i(e){if(s.includes(e.query))return{mode:e.query,why:"query",forced:!0};if(s.includes(e.saved))return{mode:e.saved,why:"saved",forced:!0};let t=[["webgl",e.webgl===!1],["reduced-motion",e.reduced],["save-data",e.saveData],["small-screen",e.width<=900||e.coarse&&Math.min(e.width,e.height)<=900],["memory",e.memory!==void 0&&e.memory<=4],["cores",e.cores!==void 0&&e.cores<=4]].find(([,r])=>r);return t?{mode:"lite",why:t[0],forced:!1}:{mode:"3d",why:"capable",forced:!1}}var d="linxi-lang",f=/^\/(?:|about\/|archives\/|categories\/|tags\/)$/,h=({saved:e,path:t,inside:r})=>{let c=t.replace(/index\.html$/,"");return e==="en"&&!r&&f.test(c)?`/en${c}`:""};var a=document.documentElement;a.classList.add("js");var l=e=>{try{return localStorage.getItem(e)}catch{return null}},w=document.referrer.startsWith(`${location.origin}/`),m=h({saved:l(d),path:location.pathname,inside:w});m&&location.replace(m+location.search+location.hash);var g=new URLSearchParams(location.search),u=e=>matchMedia(e).matches,o=i({query:g.get("mode"),saved:l(n),reduced:u("(prefers-reduced-motion: reduce)"),saveData:navigator.connection?.saveData,width:innerWidth||screen.width,height:innerHeight||screen.height,coarse:u("(pointer: coarse)"),memory:navigator.deviceMemory,cores:navigator.hardwareConcurrency,webgl:"WebGL2RenderingContext"in window});Object.assign(a.dataset,{mode:o.mode,why:o.why});o.forced&&(a.dataset.forced="");})();</script>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Geist";src:url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-FF,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2022,U+2026,U+20AC}@font-face{font-family:"Geist Mono";src:url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF}@font-face{font-family:"Newsreader";src:url("/assets/fonts/newsreader-latin-500.woff2") format("woff2");font-weight:400 700;font-display:optional;unicode-range:U+20-FF,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2022,U+2026,U+20AC}@font-face{font-family:"Title SC";src:url("/assets/fonts/title-sc-9a0dfa7e74.woff2") format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="/assets/site.css?v=fb7b1b88ee">
+<link rel="icon" href="/img/favicon.ico?v=b19f248531" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/img/favicon.svg?v=10e93a483a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2e6d86f577">
+<link rel="alternate" type="application/rss+xml" title="Linxi" href="/en/rss.xml">
+<link rel="alternate" type="application/atom+xml" title="Linxi" href="/en/atom.xml">
+<script src="/assets/app/post-YYM5JFG2.js" type="module"></script>
+</head>
+<body class="post" data-eco="gem" data-theme="day" data-updated="2026-06-20">
+<script>(function(){var q=new URLSearchParams(location.search).get('hour'),s=null,h=q?+q%24:new Date().getHours();try{s=localStorage.getItem('linxi-sky')}catch(e){}document.body.dataset.theme=!q&&(s==='day'||s==='night')?s:h>=6&&h<19?'day':'night'})()</script>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2 13.5 13.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.500" y="5.500" width="7.750" height="7.750" rx="1.750"/><path d="M10.500 3.250A1.500 1.500 0 0 0 9 2.750H4.250a1.500 1.500 0 0 0-1.500 1.500V9a1.500 1.500 0 0 0 .5 1.100"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.500 8.500 3 3 6-7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.750" y="5" width="18.500" height="14" rx="3"/><path d="m3.500 7.500 8.500 6 8.500-6"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle class="solid" cx="6.250" cy="17.750" r="1.750"/></symbol>
+  <symbol id="i-github" class="solid" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-bilibili" class="solid" viewBox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></symbol>
+  <symbol id="i-zhihu" class="solid" viewBox="0 0 24 24"><path d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 20 20"><path d="M4.6 15.6C3.4 8.6 8 3.8 16.6 3.6c.4 8.3-4.2 13.2-12 12zM3.3 17.2C6.4 13 9 10.3 12.200 8"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 20 20"><path d="M5.800 15.200a3.300 3.300 0 0 1-.3-6.600 4.600 4.600 0 0 1 8.900-.7 3.700 3.700 0 0 1-.3 7.300z"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 20 20"><path d="M5.800 12.200a3.300 3.300 0 0 1-.3-6.600 4.600 4.600 0 0 1 8.900-.7 3.700 3.700 0 0 1-.3 7.300zM7 15l-.8 2.200M10.400 15l-.8 2.200M13.800 15l-.8 2.200"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="M10 16.500v-12M5 9.200l5-5 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4.500 6.500 10l5.500 5.500"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-go" viewBox="0 0 20 20"><path d="M3.500 10h12.500M11.500 5.500 16 10l-4.500 4.500"/></symbol>
+  <symbol id="i-hut" viewBox="0 0 20 20"><path fill="var(--glow-window,#ffc266)" stroke="none" d="M6.300 11h2.700v2.600H6.300z"/><path d="M2.400 9.600 10 3.400l7.600 6.200M4.300 8.300v8.100h11.400V8.300M11.300 16.400v-4.600h2.400v4.600"/></symbol>
+</svg>
+<header class="top">
+  <a class="brand back" href="/en/" aria-label="Back to Linxi"><svg aria-hidden="true"><use href="#i-back"/></svg><b>Linxi</b><small>Sentixxx</small></a>
+  <nav aria-label="Main"><a href="/en/">Posts</a><a href="/en/archives/">Archive</a><a href="/en/categories/">Categories</a><a href="/en/tags/">Tags</a><a href="/en/about/">About</a></nav>
+  <div class="tools">
+    <button class="find" type="button" data-search aria-label="Search posts"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Search posts</span><kbd>⌘K</kbd></button>
+    <div class="sky">
+      <div id="wx" role="group" aria-label="Weather"><button type="button" data-wx="auto" aria-pressed="false" aria-label="Auto" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-auto"/></svg></button><button type="button" data-wx="sun" aria-pressed="false" aria-label="Clear" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-clear"/></svg></button><button type="button" data-wx="cloud" aria-pressed="false" aria-label="Cloudy" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-cloud"/></svg></button><button type="button" data-wx="rain" aria-pressed="false" aria-label="Light rain" aria-describedby="wx-say"><svg aria-hidden="true"><use href="#i-rain"/></svg></button></div>
+      <p class="say" id="wx-say"></p>
+    </div>
+    
+    <div class="sky">
+      <button class="icon" id="theme" type="button" data-flip aria-label="Switch to night" aria-describedby="sky-say"><svg class="sun" aria-hidden="true"><use href="#i-clear"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <p class="say" id="sky-say"><span></span><button id="follow" type="button" hidden>Follow the clock</button></p>
+    </div>
+  </div>
+  <div class="duos"><button class="duo" id="mode" type="button" role="switch" aria-checked="false" aria-label="Rendering"><b>3D</b><i aria-hidden="true">/</i><b>Lite</b></button><p class="duo" id="lang"><a href="/posts/tdfbcc/" hreflang="zh-CN" lang="zh-CN" data-lang="zh" aria-label="中文">中</a><i aria-hidden="true">/</i><a href="/en/posts/tdfbcc/" hreflang="en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a></p></div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<div class="hero">
+  <div class="still" aria-hidden="true"><div class="poster" style="--day:url(/assets/scene/poster-gem-day-b4f16f3a55.webp);--night:url(/assets/scene/poster-gem-night-072ef33c74.webp)"></div><div class="tint"></div><canvas class="drops"></canvas></div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="title"><p class="meta"><a class="habitat" href="/en/#gem" aria-label="Crystal: Long reads, find it in the grove"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.800 4.600 4.400L10 17.200 5.400 7.200zM5.400 7.200h9.200M10 7.200v10"/></svg><b>Crystal</b><i>·</i>Long reads<svg class="go" aria-hidden="true"><use href="#i-go"/></svg></a><a href="/en/categories/工程方法/">Engineering</a><time datetime="2026-04-13T16:24:00+08:00">2026-04-13</time><span>Updated <time datetime="2026-06-20T18:16:47+08:00">2026-06-20</time></span><span>8 min read</span></p><h1 data-size="l">The rule nobody wrote down in the code: an old kind of bug, amplified by AI</h1></div>
+  </div>
+</div>
+<div class="air" aria-hidden="true"><div class="drizzle"></div></div>
+<div class="sheet">
+  <div class="margin" aria-hidden="true"><svg viewBox="0 0 190 620" width="190" height="620" aria-hidden="true"><path d="M21.7 22.6l37.6 26.3l11.3 30.1"/><path d="M12 53l23.1 16.2l6.9 18.5"/><path d="M44 151.9l35.4 24.8l10.6 28.3"/><path d="M30.8 177.7l32.1 22.5l9.6 25.7"/><path d="M30.1 202.6l23.9 16.7l7.2 19.1"/><path d="M38.5 239.9l34.8 24.4l10.4 27.9"/><path d="M60.1 336.7l34 23.8l10.2 27.2"/><path d="M30.7 393.9l37.5 26.3l11.3 30"/><path d="M38 -4L21.7 22.6L12 53L12 92.6L44 151.9L30.8 177.7L30.1 202.6L38.5 239.9L71.2 300.9L60.1 336.7L30.7 393.9"/><path class="fl" pathLength="1" style="--i:0" d="M38 -4L21.7 22.6L12 53L12 92.6L44 151.9L30.8 177.7L30.1 202.6L38.5 239.9L71.2 300.9L60.1 336.7L30.7 393.9"/><path d="M103.1 62.2l-16.4 11.5l-4.9 13.1"/><path d="M122.2 112l-21 14.7l-6.3 16.8"/><path d="M120.3 161l-28 19.6l-8.4 22.4"/><path d="M165.9 422.1l-19.3 13.5l-5.8 15.5"/><path d="M178 475.7l-20.6 14.4l-6.2 16.5"/><path d="M178 549.2l-22.3 15.6l-6.7 17.8"/><path d="M178 588.7l-25.4 17.8l-7.6 20.3"/><path d="M95 -4L103.1 62.2L122.2 112L120.3 161L128.5 216.9L146.8 284.3L142.5 345.9L137.8 374.5L165.9 422.1L178 475.7L178 518.7L178 549.2L178 588.7"/><path class="fl am" pathLength="1" style="--i:1" d="M95 -4L103.1 62.2L122.2 112L120.3 161L128.5 216.9L146.8 284.3L142.5 345.9L137.8 374.5L165.9 422.1L178 475.7L178 518.7L178 549.2L178 588.7"/><path d="M146 80l-31.9 22.3l-9.6 25.5"/><path d="M141.4 119.9l-19.6 13.7l-5.9 15.7"/><path d="M162.4 151.6l-27.9 19.5l-8.4 22.3"/><path d="M178 208.5l-40.8 28.6l-12.2 32.6"/><path d="M178 398.1l-18.6 13l-5.6 14.9"/><path d="M178 511l-33.5 23.4l-10 26.8"/><path d="M152 -4L117.4 48.1L146 80L141.4 119.9L162.4 151.6L178 208.5L178 243.9L178 276.3L178 331L171 368.6L178 398.1L164.3 424.8L178 446.3L178 471.9L178 511"/><path class="fl" pathLength="1" style="--i:2" d="M152 -4L117.4 48.1L146 80L141.4 119.9L162.4 151.6L178 208.5L178 243.9L178 276.3L178 331L171 368.6L178 398.1L164.3 424.8L178 446.3L178 471.9L178 511"/></svg><svg viewBox="0 0 110 460" width="110" height="460" aria-hidden="true"><path d="M33.7 171.1l14.3 10l4.3 11.4"/><path d="M49.9 198.2l20.2 14.2l6.1 16.2"/><path d="M22 -4L12 59.1L12 117.7L33.7 171.1L49.9 198.2L29.5 254.6"/><path class="fl" pathLength="1" style="--i:0" d="M22 -4L12 59.1L12 117.7L33.7 171.1L49.9 198.2L29.5 254.6"/><path d="M72.7 15.1l-24.2 16.9l-7.2 19.3"/><path d="M98 193.6l-34.8 24.4l-10.4 27.9"/><path d="M88 -4L72.7 15.1L97.1 72.1L78.6 116.2L83.5 143L98 193.6L86.3 260.7"/><path class="fl am" pathLength="1" style="--i:1" d="M88 -4L72.7 15.1L97.1 72.1L78.6 116.2L83.5 143L98 193.6L86.3 260.7"/></svg></div>
+  <div class="wrap grid">
+    
+    <article class="page">
+      
+      
+      <nav class="index" aria-label="Chapters"><p>Chapters</p><ol><li><a href="#a-contradictory-reply">A contradictory reply</a></li><li><a href="#what-exactly-did-the-ai-miss">What exactly did the AI miss?</a></li><li><a href="#what-can-we-do-about-it">What can we do about it?</a></li><li><a href="#engineering-fixes-at-the-framework-level">Engineering fixes at the framework level</a></li><li><a href="#closing-thoughts">Closing thoughts</a></li><li><a href="#appendix">Appendix</a></li></ol></nav>
+      <div class="prose">
+<blockquote>
+<p>Parts of this post were written with AI assistance. The core material and the reasoning all come from the real session transcripts of debugging this bug.</p>
+<p>The more I reread it, the worse it got, so I reworked it. 2026.4.20</p>
+</blockquote>
+<h2 id="a-contradictory-reply">A contradictory reply<a class="anchor" href="#a-contradictory-reply" aria-label="Link to this section">#</a></h2>
+<p>It started with a <a href="https://github.com/chenhg5/cc-connect/issues/595" target="_blank" rel="noopener noreferrer">bug</a> in cc-connect: within the same minute, a Telegram group got two replies that contradicted each other</p>
+<ul>
+<li>One said &quot;the session has ended&quot;</li>
+<li>The other said &quot;the previous request is still being processed&quot;.</li>
+</ul>
+<p>I worked out the chain of events pretty quickly and submitted a PR for it.</p>
+<h3 id="debugging">Debugging<a class="anchor" href="#debugging" aria-label="Link to this section">#</a></h3>
+<p><strong>Layer one: the agent process wasn't fully dead.</strong></p>
+<p><code>readLoop</code> in <code>agent/claudecode/session.go</code> reads stdout with a <code>bufio.Scanner</code>. When the Claude CLI exits, if any descendant process has inherited the stdout fd, the pipe never hits EOF and the scanner just keeps blocking. When <code>cs.ctx.Done()</code> fires, the defer does close the channel, but that branch of the logic doesn't close stdout, so readLoop never returns.</p>
+<p>The fix in the PR is to add a watchdog: after ctx is cancelled or <code>cmd.Wait()</code> returns, it gives the scanner a 50ms grace period to drain the last few lines from the kernel pipe buffer, then force-closes the fd.</p>
+<p><strong>Layer two: the engine had two sources of truth.</strong><br>
+<code>core/engine.go</code> maintains an <code>interactiveStates</code> map, and the <code>Session</code> struct in <code>core/session.go</code> has its own <code>busy</code> field.<br>
+The state of one session is recorded separately in two places, and their lifecycles are out of step: <code>cleanupInteractiveState</code> deletes the map entry first, then calls <code>closeAgentSessionWithTimeout</code> asynchronously.</p>
+<p>In that async window, a new message looks in the map, finds nothing, and takes the &quot;create a new session&quot; path. Meanwhile the Session object is still alive and keeps streaming to the same chat. That's where the two replies came from.</p>
+<p>But that wasn't the end of it. I was curious how we'd ended up with two different truths in the first place, so I had the agent <a href="#appendix">trace it through for me</a>, and that gave me layer three</p>
+<p><strong>Layer three: a crack that built up over four commits.</strong></p>
+<ul>
+<li><code>3b097a8</code> Init: Session carries <code>busy</code>. Reasonable.</li>
+<li><code>ecd0e00</code> Introduces the <code>interactiveStates</code> map: for scheduling at the engine layer. Reasonable.</li>
+<li><code>f292073</code> Adds a timeout to cleanup, changing it to &quot;delete from the map first, then close asynchronously&quot;: to keep cleanup from blocking the main flow. Reasonable.</li>
+<li><code>4089f78</code> handleMessage starts reading the map to decide whether it's busy: to queue concurrent messages. Reasonable.</li>
+</ul>
+<blockquote class="pull"><p>Every step was correct. Put them together and it falls apart.</p></blockquote>
+<h3 id="ais-blind-spot-and-the-price-of-locally-correct">AI's blind spot, and the price of &quot;locally correct&quot;<a class="anchor" href="#ais-blind-spot-and-the-price-of-locally-correct" aria-label="Link to this section">#</a></h3>
+<p>Architecture problems like this, where each step looks right on its own but they conflict once combined, are common in large systems. Two things used to keep them out: developers' memory of the project's history, and human review before a PR gets merged.</p>
+<p>But once AI started submitting PRs in bulk, both pretty much stopped working. Open source projects now have piles of &quot;Generated by Claude Code&quot; PRs, and the reviewers who were supposed to be the gatekeepers have become a badly clogged bottleneck.</p>
+<p>This isn't about how good the maintainers are. AI amplifies three flaws during development:</p>
+<ol>
+<li>It doesn't go back through the Git log on its own. All it sees is the current diff and the literal code.</li>
+<li>It doesn't check design intent on its own. It assumes the current code already expresses all the context.</li>
+<li>It produces code extremely fast. AI writes PRs far faster than human reviewers can understand the logic.</li>
+</ol>
+<p>So locally correct code keeps piling up, and for the first time it's growing faster than the system's ability to keep itself consistent as a whole.</p>
+<h2 id="what-exactly-did-the-ai-miss">What exactly did the AI miss?<a class="anchor" href="#what-exactly-did-the-ai-miss" aria-label="Link to this section">#</a></h2>
+<p>At the code level, <code>interactiveStates</code> is just a concurrency-safe map with a lock. AI can read the syntax, but not the implicit constraint behind it: <em>&quot;if this key is in the map, the session is busy, and there must never be two independent records of busy state at any time&quot;</em>. A constraint like this is hard to express fully through a type system or an interface. It often exists only in the original designer's head.</p>
+<p>What's worse, the one writing the code now is also an AI. Once the previous AI session is closed, the design context from that moment is gone. Six weeks later the next AI takes over, and all it can do is guess from the literal logic in front of it. Once code lands in the repo, it only records &quot;what was done&quot;, not &quot;why it was done this way&quot;. That's where a system's semantic drift comes from.</p>
+<h2 id="what-can-we-do-about-it">What can we do about it?<a class="anchor" href="#what-can-we-do-about-it" aria-label="Link to this section">#</a></h2>
+<p>The common reaction to this kind of problem is &quot;do TDD (test-driven development) and specs properly&quot;. That's true as far as it goes, but it misses the point.</p>
+<p>All 4 commits above would pass unit and integration tests. For TDD to catch this bug, someone first has to realize that &quot;after cleanup, Session's busy state and the map's key are tightly bound together&quot;, and write an assertion for it. But the AI changing the code at the time had no idea this hidden constraint existed. TDD can only verify rules you're already aware of. It can't discover implicit constraints you don't know about yet.</p>
+<p>When experienced core developers review code, instinct often makes them pause: &quot;Hang on, are this map and the busy in Session referring to the same thing?&quot; That instinct builds up from spending a long time in one codebase. AI reads code very carefully, but it lacks that &quot;this looks familiar&quot; instinct.</p>
+<h2 id="engineering-fixes-at-the-framework-level">Engineering fixes at the framework level<a class="anchor" href="#engineering-fixes-at-the-framework-level" aria-label="Link to this section">#</a></h2>
+<p>Since we can't rely on AI's instinct, the agent framework has to impose hard constraints at the engineering level. We can't count on agents to do it of their own accord.</p>
+<h3 id="1-forced-context-injection-hook-level-constraints">1. Forced context injection (hook-level constraints)<a class="anchor" href="#1-forced-context-injection-hook-level-constraints" aria-label="Link to this section">#</a></h3>
+<p>Right now, with tools like Claude Code, whether they'll read git blame or look through past PRs is completely random. The framework should enforce this at the harness or hook layer: before editing a function/module, it must pull that module's last few commit messages and related PR discussions into the context. If the AI that changed cleanup had been force-fed the context that &quot;the map was introduced in the first place to keep delete and close atomic&quot; before it started, it probably wouldn't have been so quick to make cleanup async.</p>
+<h3 id="2-keep-session-snapshots-as-versioned-assets">2. Keep session snapshots as versioned assets<a class="anchor" href="#2-keep-session-snapshots-as-versioned-assets" aria-label="Link to this section">#</a></h3>
+<p>When humans write code, the intent lives only in their heads. But when AI writes code, its thought process, the tests it ran and the options it rejected all exist in digital form at the time, and shouldn't be thrown away after use.</p>
+<p>The framework could package the full session context and chain of reasoning behind an AI's commit into a snapshot, archived and indexed by commit SHA. When the next session needs to change that code, the framework feeds it the whole snapshot from back then, so it no longer has to reverse-engineer the intent from a one or two sentence summary in a commit message.</p>
+<h2 id="closing-thoughts">Closing thoughts<a class="anchor" href="#closing-thoughts" aria-label="Link to this section">#</a></h2>
+<p>Of course, this approach has its limits. If the AI already had a logical blind spot the first time it touched the code, an archived snapshot won't fix the underlying problem either. What a framework can do is minimize the odds of &quot;locally correct, collectively falling apart&quot;. Don't expect it to solve every architecture problem.</p>
+<h2 id="appendix">Appendix<a class="anchor" href="#appendix" aria-label="Link to this section">#</a></h2>
+<h3 id="claudes-walkthrough">Claude's walkthrough<a class="anchor" href="#claudes-walkthrough" aria-label="Link to this section">#</a></h3>
+<h4 id="step-1-state-b-sessionbusy-trylock"><strong>Step 1: state B (session.busy + TryLock)</strong><a class="anchor" href="#step-1-state-b-sessionbusy-trylock" aria-label="Link to this section">#</a></h4>
+<p><strong>Commit:</strong> <code>3b097a8</code> (2026-02-28 10:38), <strong>init (the repo's first commit)</strong></p>
+<p>There from day 1. In <code>core/session.go</code>, <code>Session</code> comes with <code>mu sync.Mutex</code> + <code>busy bool</code>, and the semantics of <code>TryLock</code>/<code>Unlock</code> are &quot;whether this session is currently being processed&quot;.</p>
+<p>Go</p>
+<div class="code" data-use="plain"><div class="code-bar"><span>Text</span><button type="button" class="code-nums" aria-pressed="false">Lines</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre tabindex="0"><code><span class="ln">// 3b097a8:core/session.go
+</span><span class="ln">type Session struct {
+</span><span class="ln">    Key, AgentSessionID string
+</span><span class="ln">    CreatedAt, UpdatedAt time.Time
+</span><span class="ln">    mu   sync.Mutex
+</span><span class="ln">    busy bool
+</span><span class="ln">}
+</span><span class="ln">func (s *Session) TryLock() bool { ... }
+</span><span class="ln">func (s *Session) Unlock()       { ... }
+</span></code></pre></div>
+<h4 id="step-2-state-a-the-interactivestates-map"><strong>Step 2: state A (the interactiveStates map)</strong><a class="anchor" href="#step-2-state-a-the-interactivestates-map" aria-label="Link to this section">#</a></h4>
+<p><strong>Commit:</strong> <code>ecd0e00</code> (2026-02-28 22:05), <strong>feat(claudecode): refactor agent into persistent session model ...</strong> (later the same day)</p>
+<p>To support persistent claudecode sessions + permission state, it introduces <code>interactiveStates map[string]*interactiveState</code> and <code>interactiveMu</code> in <code>core/engine.go</code>. From this moment on, there are two independent records of &quot;a turn is running&quot;.</p>
+<p>In this commit cleanup is still atomic (mu locks the entire Close + delete), so although the two views of the state are split, there's no window between them in time:</p>
+<p>Go</p>
+<div class="code" data-use="plain"><div class="code-bar"><span>Text</span><button type="button" class="code-nums" aria-pressed="false">Lines</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre tabindex="0"><code><span class="ln">// ecd0e00:core/engine.go cleanupInteractiveState
+</span><span class="ln">mu.Lock()
+</span><span class="ln">defer mu.Unlock()
+</span><span class="ln">state := e.interactiveStates[key]
+</span><span class="ln">if ok { state.agentSession.Close() }   // 同步，mu 持有
+</span><span class="ln">delete(e.interactiveStates, key)
+</span></code></pre></div>
+<p><code>cmdStop</code> from the same period also only reads the map (same as today). The two sources of truth already exist at this point, but because cleanup is serialized under mu, a reader sees either <code>state-still-present</code> or <code>state-gone</code>. There's no intermediate state where &quot;the map is empty but the agent is still wrapping up&quot;.</p>
+<h4 id="step-3-split-atomic-cleanup-into-delete-first-async-close-after"><strong>Step 3: split &quot;atomic cleanup&quot; into &quot;delete first, async-close after&quot;</strong><a class="anchor" href="#step-3-split-atomic-cleanup-into-delete-first-async-close-after" aria-label="Link to this section">#</a></h4>
+<p><strong>Commit:</strong> <code>f292073</code> (2026-03-04), <strong>feat: add timeout handling for agent session closure</strong></p>
+<p>This commit changes <code>cleanupInteractiveState</code>: it deletes first and then releases <code>interactiveMu</code>, then hands Close to a new goroutine and waits with a 10s timeout (later raised to 130s):</p>
+<p>Go</p>
+<div class="code" data-use="err"><div class="code-bar"><span>Text</span><em>Error</em><button type="button" class="code-nums" aria-pressed="false">Lines</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre tabindex="0"><code><span class="ln">// f292073:core/engine.go（diff 精简）
+</span><span class="ln">mu.Lock()
+</span><span class="ln">state := e.interactiveStates[key]
+</span><span class="ln">delete(e.interactiveStates, key)       // ← 先删
+</span><span class="ln">mu.Unlock()                             // ← 立刻放锁
+</span><span class="ln">
+</span><span class="ln">if ok &amp;&amp; state != nil &amp;&amp; state.agentSession != nil {
+</span><span class="ln">    done := make(chan struct{})
+</span><span class="ln">    go func() { state.agentSession.Close(); close(done) }()
+</span><span class="ln">    select {
+</span><span class="ln">    case &lt;-done: ...
+</span><span class="ln">    case &lt;-time.After(10 * time.Second):
+</span><span class="ln">        slog.Error(&quot;agent session close timed out (10s), abandoning&quot;, ...)
+</span><span class="ln">    }
+</span><span class="ln">}
+</span></code></pre></div>
+<p>This is the first time the two sources of truth separate in time. The map entry is gone, but the session lock and Close are still in effect. The waiting time that <code>interactiveMu</code> used to absorb now leaks out as a window where &quot;the state is deleted but the work is still going&quot;.</p>
+<h4 id="step-4-handlemessages-busy-branch-starts-reading-the-map"><strong>Step 4: handleMessage's busy branch starts reading the map</strong><a class="anchor" href="#step-4-handlemessages-busy-branch-starts-reading-the-map" aria-label="Link to this section">#</a></h4>
+<p><strong>Commit:</strong> <code>4089f78</code> (2026-03-16), <strong>feat: queue messages when agent is busy instead of discarding them</strong></p>
+<p>Before this, when <code>handleMessage</code> reached the busy branch it unconditionally replied with <code>MsgPreviousProcessing</code>. Like <code>cmdStop</code>, it decided its reply from a single signal, so the two couldn't contradict each other.</p>
+<p>This commit introduces <code>queueMessageForBusySession</code>: after <code>TryLock</code> fails, it first reads <code>interactiveStates</code> to decide &quot;queue it or reply busy&quot;. That turns <code>handleMessage</code>'s reply policy into a joint decision on <code>session.busy</code> + <code>interactiveStates</code>, while <code>cmdStop</code> still only looks at the latter.</p>
+<p>Go</p>
+<div class="code" data-use="plain"><div class="code-bar"><span>Text</span><button type="button" class="code-nums" aria-pressed="false">Lines</button><button type="button" class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre tabindex="0"><code><span class="ln">// 4089f78:core/engine.go（新增）
+</span><span class="ln">if e.queueMessageForBusySession(p, msg, interactiveKey) {
+</span><span class="ln">    if session.TryLock() { go e.drainOrphanedQueue(...) }
+</span><span class="ln">    return
+</span><span class="ln">}
+</span><span class="ln">e.reply(p, msg.ReplyCtx, e.i18n.T(MsgPreviousProcessing))
+</span></code></pre></div>
+<p>From this moment on, under the same transient state of &quot;map empty + session lock held&quot;:</p>
+<ul>
+<li><strong>handleMessage</strong> goes through queue miss → <code>MsgPreviousProcessing</code> (because TryLock failed and the queue says there's no state)</li>
+<li><strong>cmdStop</strong> goes through stopInteractiveSession miss → <code>MsgNoExecution</code></li>
+</ul>
+<h4 id="recap">Recap<a class="anchor" href="#recap" aria-label="Link to this section">#</a></h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><strong>Role</strong></th>
+<th><strong>Commit</strong></th>
+<th><strong>Date</strong></th>
+<th><strong>Effect</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Introduces state B</strong></td>
+<td><code>3b097a8</code></td>
+<td>2026-02-28</td>
+<td><code>Session.busy</code> / <code>TryLock</code>, day 1</td>
+</tr>
+<tr>
+<td><strong>Introduces state A</strong></td>
+<td><code>ecd0e00</code></td>
+<td>2026-02-28</td>
+<td><code>interactiveStates</code> map</td>
+</tr>
+<tr>
+<td><strong>Opens the time window</strong></td>
+<td><code>f292073</code></td>
+<td>2026-03-04</td>
+<td>cleanup becomes delete-first + async-close</td>
+</tr>
+<tr>
+<td><strong>Exposes the contradictory replies</strong></td>
+<td><code>4089f78</code></td>
+<td>2026-03-16</td>
+<td><code>handleMessage</code>'s busy branch starts reading the map</td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+      <p class="tags"><a href="/en/tags/AI编程/">AI coding</a><a href="/en/tags/工程规范/">Conventions</a><a href="/en/tags/技术债/">Tech debt</a><a href="/en/tags/VibeCoding/">VibeCoding</a><a href="/en/tags/AI-GENERATED/">AI-GENERATED</a></p>
+      <p class="notice">Translated with AI from <a href="/posts/tdfbcc/" hreflang="zh-CN">the Chinese original</a>. First published at <a href="/en/posts/tdfbcc/">https://blog.sentixx.top/en/posts/tdfbcc/</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="license noopener">CC BY-NC-SA 4.0</a>.</p>
+      <footer class="end">
+  <p class="done">The end</p>
+  <svg class="flower" viewBox="0 0 700 112" aria-hidden="true"><path class="w" pathLength="1" d="M350 44C351 54 349 60 350 68"/><path class="w w2" pathLength="1" d="M350 68C346 92 250 74 176 108"/><path class="w w2" pathLength="1" d="M350 68C354 92 450 74 524 108"/><path class="lf" style="transform-origin:262px 88px" d="M262 88C256 78 244 74 232 76C236 86 250 92 262 88Z"/><path class="lf" style="transform-origin:438px 88px" d="M438 88C444 78 456 74 468 76C464 86 450 92 438 88Z"/><g class="bloom" transform="translate(350 46)"><circle class="halo" r="17" cy="-7"/><path class="p p1" style="--r:-42deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/><path class="p p2" style="--r:42deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/><path class="p p3" style="--r:-20deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/><path class="p p4" style="--r:20deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/><path class="p p5" style="--r:0deg" d="M0 0C-5-4-4.500-11 0-15C4.500-11 5-4 0 0Z"/></g></svg>
+  <nav class="pair" aria-label="Adjacent posts"><a href="/en/posts/tahkyp/" rel="prev"><span>Previous</span><b>Paper notes: The Google File System</b></a><a href="/en/posts/tdygvm/" rel="next"><span>Next</span><b>Notes, April 24, 2026</b></a></nav>
+  <section class="kin" aria-labelledby="kin"><svg class="roots" viewBox="0 0 700 96" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M345 0C345.3 46 268.3 34 205.3 56S116.7 74 116.7 96"/><path class="hair" pathLength="1" d="M205.3 56q-6 16 6 30"/><path pathLength="1" d="M350 0C350 46 350 34 350 56S350 74 350 96"/><path class="hair" pathLength="1" d="M350 56q8 16 -4 30"/><path pathLength="1" d="M355 0C354.7 46 431.7 34 494.7 56S583.3 74 583.3 96"/><path class="hair" pathLength="1" d="M494.7 56q8 16 -4 30"/></svg><h2 id="kin">Connected roots<small>Related posts</small></h2><ul><li style="--i:0"><a href="/en/posts/teyg1w/"><span>Both on VibeCoding</span><b>Notes on my vibe coding setup</b><time datetime="2026-05-13">2026-05-13</time></a></li><li style="--i:1"><a href="/en/posts/44007/"><span>Also under Crystal</span><b>Goodbye, copy-paste publishing: a smooth Obsidian + Hexo + GitHub Pages workflow (okay, only the local copying is gone so far)</b><time datetime="2025-01-23">2025-01-23</time></a></li><li style="--i:2"><a href="/en/posts/tgqkz7/"><span>Both on VibeCoding</span><b>In the age of AI, what kind of software still keeps its users?</b><time datetime="2026-06-16">2026-06-16</time></a></li></ul></section>
+  <p><a class="home-link" href="/en/#gem">Home · Crystal</a></p>
+</footer>
+    </article>
+    
+  </div>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><a href="#a-contradictory-reply"><span>A contradictory reply</span></a><a href="#what-exactly-did-the-ai-miss"><span>What exactly did the AI miss?</span></a><a href="#what-can-we-do-about-it"><span>What can we do about it?</span></a><a href="#engineering-fixes-at-the-framework-level"><span>Engineering fixes at the framework level</span></a><a href="#closing-thoughts"><span>Closing thoughts</span></a><a href="#appendix"><span>Appendix</span></a></nav></aside>
+  <div class="reader" role="toolbar" aria-label="Reading tools"><button type="button" data-size="std" aria-pressed="true" aria-label="Standard text size">A</button><button type="button" data-size="big" aria-pressed="false" aria-label="Larger text">A</button><button type="button" class="now" data-flip aria-label="Switch to night"><svg class="sun" aria-hidden="true"><use href="#i-clear"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span data-skyline></span></button><button type="button" id="up" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg></button></div>
+</div>
+</main>
+<dialog id="lightbox" aria-label="Enlarged image"><figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></dialog>
+<footer class="foot">
+  <nav aria-label="Contact and feeds"><a href="https://github.com/Sentixxx" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://space.bilibili.com/12992364" rel="me noopener"><svg aria-hidden="true"><use href="#i-bilibili"/></svg>bilibili</a><a href="https://www.zhihu.com/people/sentix" rel="me noopener"><svg aria-hidden="true"><use href="#i-zhihu"/></svg>Zhihu</a><a href="mailto:senticx@foxmail.com" rel="me noopener"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a><a href="/en/rss.xml" rel="me noopener"><svg aria-hidden="true"><use href="#i-rss"/></svg>RSS</a></nav>
+  <p><span>© 2025–2026 Sentixxx</span><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="license noopener">CC BY-NC-SA 4.0</a><a href="https://beian.miit.gov.cn" rel="noopener">沪ICP备2025112621号-1</a></p>
+</footer>
+<dialog id="search" aria-label="Search posts" data-src="/en/search.json?v=f3e2ba35ce">
+  <input type="search" placeholder="Search titles, tags or text" aria-label="Search posts" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  <p class="count" role="status"></p>
+  <ul class="results"></ul>
+</dialog>
+<p id="toast" role="status"></p>
+</body>
+</html>

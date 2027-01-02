@@ -6,6 +6,10 @@
 <title>Agent | 林隙</title>
 <meta name="description" content="Sentixxx 的技术博客：分布式系统、网络排障，以及和 Agent 一起写代码时踩过的坑。">
 <link rel="canonical" href="https://blog.sentixx.top/tags/Agent/">
+<link rel="alternate" hreflang="zh-CN" href="https://blog.sentixx.top/tags/Agent/">
+<link rel="alternate" hreflang="en" href="https://blog.sentixx.top/en/tags/Agent/">
+<link rel="alternate" hreflang="x-default" href="https://blog.sentixx.top/tags/Agent/">
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="Agent">
 <meta property="og:description" content="Sentixxx 的技术博客：分布式系统、网络排障，以及和 Agent 一起写代码时踩过的坑。">
@@ -13,22 +17,20 @@
 <meta property="og:site_name" content="林隙">
 <meta name="google-site-verification" content="xPPGDBmsB6lrA0CjgdkkWl0aVW38-ffad9pLicXVq2k">
 <meta name="color-scheme" content="light dark">
-<script>document.documentElement.classList.add('js')</script>
+<script>(()=>{var n="linxi-mode",s=["3d","lite"];function i(e){if(s.includes(e.query))return{mode:e.query,why:"query",forced:!0};if(s.includes(e.saved))return{mode:e.saved,why:"saved",forced:!0};let t=[["webgl",e.webgl===!1],["reduced-motion",e.reduced],["save-data",e.saveData],["small-screen",e.width<=900||e.coarse&&Math.min(e.width,e.height)<=900],["memory",e.memory!==void 0&&e.memory<=4],["cores",e.cores!==void 0&&e.cores<=4]].find(([,r])=>r);return t?{mode:"lite",why:t[0],forced:!1}:{mode:"3d",why:"capable",forced:!1}}var d="linxi-lang",f=/^\/(?:|about\/|archives\/|categories\/|tags\/)$/,h=({saved:e,path:t,inside:r})=>{let c=t.replace(/index\.html$/,"");return e==="en"&&!r&&f.test(c)?`/en${c}`:""};var a=document.documentElement;a.classList.add("js");var l=e=>{try{return localStorage.getItem(e)}catch{return null}},w=document.referrer.startsWith(`${location.origin}/`),m=h({saved:l(d),path:location.pathname,inside:w});m&&location.replace(m+location.search+location.hash);var g=new URLSearchParams(location.search),u=e=>matchMedia(e).matches,o=i({query:g.get("mode"),saved:l(n),reduced:u("(prefers-reduced-motion: reduce)"),saveData:navigator.connection?.saveData,width:innerWidth||screen.width,height:innerHeight||screen.height,coarse:u("(pointer: coarse)"),memory:navigator.deviceMemory,cores:navigator.hardwareConcurrency,webgl:"WebGL2RenderingContext"in window});Object.assign(a.dataset,{mode:o.mode,why:o.why});o.forced&&(a.dataset.forced="");})();</script>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/title-sc-3c6a769663.woff2" as="font" type="font/woff2" crossorigin>
-<!-- 西文字体配合 preload 用 optional：赶不上首次绘制就这一页用系统字体，不在读到一半时换字跳行。 -->
-<style>@font-face{font-family:"Geist";src:url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Geist Mono";src:url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF}@font-face{font-family:"Newsreader";src:url("/assets/fonts/newsreader-latin-500.woff2") format("woff2");font-weight:400 700;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Title SC";src:url("/assets/fonts/title-sc-3c6a769663.woff2") format("woff2");font-weight:400 700;font-display:swap}</style>
-<link rel="stylesheet" href="/assets/site.css?v=712dd113d4">
+<link rel="preload" href="/assets/fonts/title-sc-9a0dfa7e74.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Geist";src:url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Geist Mono";src:url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20-B6,U+B8-FF}@font-face{font-family:"Newsreader";src:url("/assets/fonts/newsreader-latin-500.woff2") format("woff2");font-weight:400 700;font-display:optional;unicode-range:U+20-B6,U+B8-FF,U+2013,U+2022,U+20AC}@font-face{font-family:"Title SC";src:url("/assets/fonts/title-sc-9a0dfa7e74.woff2") format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="/assets/site.css?v=fb7b1b88ee">
 <link rel="icon" href="/img/favicon.ico?v=b19f248531" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/img/favicon.svg?v=10e93a483a" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2e6d86f577">
 <link rel="alternate" type="application/rss+xml" title="林隙" href="/rss.xml">
 <link rel="alternate" type="application/atom+xml" title="林隙" href="/atom.xml">
-<script src="/assets/app/grove-5YVRXVUE.js" type="module"></script>
+<script src="/assets/app/grove-6G33DPZC.js" type="module"></script>
 </head>
 <body class="grove" data-theme="day" data-updated="2026-06-20">
-<!-- 第一笔就画对明暗，夜里打开不闪白。规则和 src/client/sky-model.js 一致：6 点到 19 点是白天。 -->
 <script>(function(){var q=new URLSearchParams(location.search).get('hour'),s=null,h=q?+q%24:new Date().getHours();try{s=localStorage.getItem('linxi-sky')}catch(e){}document.body.dataset.theme=!q&&(s==='day'||s==='night')?s:h>=6&&h<19?'day':'night'})()</script>
 <a class="skip" href="#main">跳到正文</a>
 <svg class="sprite" aria-hidden="true">
@@ -69,6 +71,7 @@
       <p class="say" id="sky-say"><span></span><button id="follow" type="button" hidden>随时间</button></p>
     </div>
   </div>
+  <div class="duos"><p class="duo" id="lang"><a href="/tags/Agent/" hreflang="zh-CN" lang="zh-CN" data-lang="zh" aria-label="中文" aria-current="true">中</a><i aria-hidden="true">/</i><a href="/en/tags/Agent/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a></p></div>
   
 </header>
 <main id="main" class="wrap">

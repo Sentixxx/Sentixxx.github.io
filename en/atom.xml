@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Linxi</title>
+<subtitle>Clear notes on things figured out.</subtitle>
+<id>https://blog.sentixx.top/en/</id>
+<link href="https://blog.sentixx.top/en/"/>
+<link href="https://blog.sentixx.top/en/atom.xml" rel="self"/>
+<updated>2026-06-20T18:22:37+08:00</updated>
+<author><name>Sentixxx</name></author>
+<entry>
+<title>WOB rainy75 keyboard gotchas</title>
+<id>https://blog.sentixx.top/en/posts/tgqosx/</id>
+<link href="https://blog.sentixx.top/en/posts/tgqosx/"/>
+<published>2026-06-16T12:29:00+08:00</published>
+<updated>2026-06-20T17:30:14+08:00</updated>
+<summary>Notes on the WOB Rainy75&#39;s 2.4G switch and its Mac mode key layout problems on macOS, and how I fixed them by remapping keys in VIA.</summary>
+</entry>
+<entry>
+<title>In the age of AI, what kind of software still keeps its users?</title>
+<id>https://blog.sentixx.top/en/posts/tgqkz7/</id>
+<link href="https://blog.sentixx.top/en/posts/tgqkz7/"/>
+<published>2026-06-16T11:06:00+08:00</published>
+<updated>2026-06-20T18:22:37+08:00</updated>
+<summary>Starting from an open-source wallpaper app and what I&#39;ve seen of AI-assisted projects: when software keeps getting easier to clone, what can an indie app still do to make users stay?</summary>
+</entry>
+<entry>
+<title>From a status line to a framework: how AI changed the way we write software</title>
+<id>https://blog.sentixx.top/en/posts/tggeip/</id>
+<link href="https://blog.sentixx.top/en/posts/tggeip/"/>
+<published>2026-06-11T14:11:00+08:00</published>
+<updated>2026-06-20T18:16:24+08:00</updated>
+<summary>Starting from my experience writing a custom status line plugin for pi, a look at how LLMs removed the barrier to highly customizable software, and where I think software architecture should head in the AI-native era: modularity, declarative config and frameworks, rather than one-size-fits-all feature piles.</summary>
+</entry>
+<entry>
+<title>Some Codex gotchas</title>
+<id>https://blog.sentixx.top/en/posts/tg7p64/</id>
+<link href="https://blog.sentixx.top/en/posts/tg7p64/"/>
+<published>2026-06-06T06:22:00+08:00</published>
+<updated>2026-06-20T15:30:58+08:00</updated>
+<summary>A pitfall I hit while using the Codex desktop app and GitHub plugin heavily: a plugin skill overrode the project rules, and the output drifted from our conventions.</summary>
+</entry>
+<entry>
+<title>Moving my image host off GitHub</title>
+<id>https://blog.sentixx.top/en/posts/tft9gu/</id>
+<link href="https://blog.sentixx.top/en/posts/tft9gu/"/>
+<published>2026-05-30T02:17:00+08:00</published>
+<updated>2026-06-20T18:16:32+08:00</updated>
+<summary>Why I moved my image host from GitHub to Cloudflare R2, the options I looked at, and how I moved the images over to R2 with PicGo.</summary>
+</entry>
+<entry>
+<title>A little look back at four years of university</title>
+<id>https://blog.sentixx.top/en/posts/tfmxb7/</id>
+<link href="https://blog.sentixx.top/en/posts/tfmxb7/"/>
+<published>2026-05-26T16:08:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>Today I finally finished all the paperwork for my thesis and got the hassle of renting a place out of the way.</summary>
+</entry>
+<entry>
+<title>Notes on my vibe coding setup</title>
+<id>https://blog.sentixx.top/en/posts/teyg1w/</id>
+<link href="https://blog.sentixx.top/en/posts/teyg1w/"/>
+<published>2026-05-13T10:53:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>I mentioned before that I&#39;d put together a sandbox specifically for Claude Code. This post records how that environment is set up at the moment.</summary>
+</entry>
+<entry>
+<title>Notes, April 30, 2026</title>
+<id>https://blog.sentixx.top/en/posts/teb7x0/</id>
+<link href="https://blog.sentixx.top/en/posts/teb7x0/"/>
+<published>2026-04-30T21:53:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>Once the tokens run out, you stop and start wanting to learn something. There&#39;s a certain beauty to it, like forced rehab for internet addiction Today I&#39;m sampling typst Editor support for…</summary>
+</entry>
+<entry>
+<title>Why do my GitHub credentials keep breaking? It was VS Code all along</title>
+<id>https://blog.sentixx.top/en/posts/te7ppp/</id>
+<link href="https://blog.sentixx.top/en/posts/te7ppp/"/>
+<published>2026-04-29T00:27:00+08:00</published>
+<updated>2026-06-20T18:17:09+08:00</updated>
+<summary>Notes from tracking down why git push kept losing its credentials after attaching VS Code to a running container, and why the root cause wasn&#39;t the PAT but the Git credential helper VS Code injects automatically.</summary>
+</entry>
+<entry>
+<title>Learned the hard way: my agent opened PRs so fast it got the account banned. Notes on my MCP + sandbox fix</title>
+<id>https://blog.sentixx.top/en/posts/te413j/</id>
+<link href="https://blog.sentixx.top/en/posts/te413j/"/>
+<published>2026-04-27T00:42:00+08:00</published>
+<updated>2026-06-20T18:17:00+08:00</updated>
+<summary>How I combined VS Code credential injection with an MCP network sandbox to get the PAT out of the container completely, so an AI agent can&#39;t abuse the GitHub API and get the account banned.</summary>
+</entry>
+<entry>
+<title>Notes, April 24, 2026</title>
+<id>https://blog.sentixx.top/en/posts/tdygvm/</id>
+<link href="https://blog.sentixx.top/en/posts/tdygvm/"/>
+<published>2026-04-24T00:38:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>Recently found a trick for cracking the whip on an agent: keep asking if it has a better solution, and it&#39;ll serve up the better one Whoa, it can track PRs automatically too, another nice…</summary>
+</entry>
+<entry>
+<title>The rule nobody wrote down in the code: an old kind of bug, amplified by AI</title>
+<id>https://blog.sentixx.top/en/posts/tdfbcc/</id>
+<link href="https://blog.sentixx.top/en/posts/tdfbcc/"/>
+<published>2026-04-13T16:24:00+08:00</published>
+<updated>2026-06-20T18:16:47+08:00</updated>
+<summary>Parts of this post were written with AI assistance. The core material and the reasoning all come from the real session transcripts of debugging this bug.</summary>
+</entry>
+<entry>
+<title>Paper notes: The Google File System</title>
+<id>https://blog.sentixx.top/en/posts/tahkyp/</id>
+<link href="https://blog.sentixx.top/en/posts/tahkyp/"/>
+<published>2026-02-15T14:06:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>In-depth notes on GFS: how a distributed system balances performance and consistency, in one read</summary>
+</entry>
+<entry>
+<title>Paper notes: MapReduce</title>
+<id>https://blog.sentixx.top/en/posts/37682/</id>
+<link href="https://blog.sentixx.top/en/posts/37682/"/>
+<published>2025-12-10T14:45:00+08:00</published>
+<updated>2026-05-30T02:59:15+08:00</updated>
+<summary>Study notes from reading the MapReduce paper</summary>
+</entry>
+<entry>
+<title>Fixing &#39;An attempt was made to access a socket in a way forbidden by its access permissions&#39;</title>
+<id>https://blog.sentixx.top/en/posts/39317/</id>
+<link href="https://blog.sentixx.top/en/posts/39317/"/>
+<published>2025-03-06T16:57:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>A Windows socket bind failed with an access error. What was holding the port, and how I freed it.</summary>
+</entry>
+<entry>
+<title>A gotcha with Alibaba Cloud OSS resource paths</title>
+<id>https://blog.sentixx.top/en/posts/10362/</id>
+<link href="https://blog.sentixx.top/en/posts/10362/"/>
+<published>2025-02-18T22:56:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>When Alibaba Cloud OSS parses a request, it turns + into (a space). That&#39;s the exact opposite of S3, so you need to preprocess the path</summary>
+</entry>
+<entry>
+<title>Linking a third-party DLL into a C# project with C++/CLI</title>
+<id>https://blog.sentixx.top/en/posts/65504/</id>
+<link href="https://blog.sentixx.top/en/posts/65504/"/>
+<published>2025-02-14T17:48:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>I recently had to wrap a third-party DLL as a C# module, but I had no source code, only the header files. After looking through the options online, I went with C++/CLI</summary>
+</entry>
+<entry>
+<title>tcpdump captures nothing when filtering by dst port</title>
+<id>https://blog.sentixx.top/en/posts/20647/</id>
+<link href="https://blog.sentixx.top/en/posts/20647/"/>
+<published>2025-02-07T21:41:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>What to do when tcpdump can&#39;t capture dst port packets while filtering on a given port</summary>
+</entry>
+<entry>
+<title>Why does Hexo modify my md files when it builds the site?</title>
+<id>https://blog.sentixx.top/en/posts/asgbxs/</id>
+<link href="https://blog.sentixx.top/en/posts/asgbxs/"/>
+<published>2025-01-29T21:58:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>While automating my personal blog recently, I noticed that Hexo always modifies the front-matter of my markdown files when it generates.</summary>
+</entry>
+<entry>
+<title>Migrating a self-hosted zerotier planet container</title>
+<id>https://blog.sentixx.top/en/posts/28320/</id>
+<link href="https://blog.sentixx.top/en/posts/28320/"/>
+<published>2025-01-29T21:35:00+08:00</published>
+<updated>2026-05-27T19:41:35+08:00</updated>
+<summary>Notes on migrating zerotier</summary>
+</entry>
+</feed>
